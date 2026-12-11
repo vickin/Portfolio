@@ -16,6 +16,15 @@ The site ships a dark theme by default with a light/dark switch in the header (`
 Both palettes are CSS custom properties in `app/globals.css` (`:root` and `:root[data-theme="light"]`).
 The choice is saved in `localStorage` and applied before paint by a small script in `app/layout.jsx`.
 
+## Analytics
+
+`@vercel/analytics` is mounted in `app/layout.jsx`. Turn it on in Vercel → Project → Analytics → Enable.
+It is cookie-free and shows page views, referrers, countries and devices (aggregate only, no personal data).
+Custom click events are sent with `track()` for: "Book a call click", "LinkedIn click", "Contact form sent" and "Thumbs up".
+Custom events are only shown on Vercel's Pro plan; on Hobby they are ignored.
+
+The email address is deliberately not shown anywhere on the page to avoid scraping. The contact form still delivers to it via Web3Forms.
+
 ## Tech Stack
 
 | Layer | Technology | Version |
@@ -145,7 +154,6 @@ An animated SVG diagram illustrating the OT/IT/AI data chain:
 The main interactive section. Contains:
 
 1. **Contact form** — textarea (problem description) + email input + "Send it" button
-2. **Email link** — direct mailto to `nvignesh20@gmail.com`
 3. **Calendar link** — Calendly booking
 4. **LinkedIn link**
 5. **Kudo (thumbs up) button** — increments a shared counter

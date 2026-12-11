@@ -15,7 +15,7 @@ export const profile = {
   headline: "Bridging the shop floor and the boardroom.",
   intro:
     "I turn shop-floor pain points into funded, scalable Industry 4.0 and AI programmes - delivering $2.3M+ in tracked EBIT impact across 100+ manufacturing divisions in Europe, North America, and China.",
-  email: "nvignesh20@gmail.com",
+  // Email intentionally not shown on the site to avoid scraping; the contact form delivers to it via Web3Forms.
   linkedin: "https://www.linkedin.com/in/nvignesh20",
   booking: "https://cal.com/vignesh-nagarajan-pwlq2z",
 };

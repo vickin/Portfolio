@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Calendar, Mail, ThumbsUp } from "lucide-react";
+import { track } from "@vercel/analytics";
+import { ArrowUpRight, Calendar, ThumbsUp } from "lucide-react";
 import { profile } from "../../content/site";
 import { useEffect, useState } from "react";
 
@@ -95,16 +96,17 @@ export default function ContactSection() {
       });
       const data = await response.json();
       if (data.success) {
+        track("Contact form sent", { topic: topic || "none" });
         setStatus("Got it - I will be in touch. Thank you.");
         setProblem("");
         setEmail("");
         setName("");
         setTopic("");
       } else {
-        setStatus("Something went wrong. Please email nvignesh20@gmail.com directly.");
+        setStatus("Something went wrong. Please reach me on LinkedIn instead.");
       }
     } catch {
-      setStatus("Something went wrong. Please email nvignesh20@gmail.com directly.");
+      setStatus("Something went wrong. Please reach me on LinkedIn instead.");
     } finally {
       setSending(false);
     }
@@ -113,6 +115,7 @@ export default function ContactSection() {
   const handleKudo = async () => {
     if (kudoDone || isOwner) return;
     try {
+      track("Thumbs up");
       const response = await fetch("/api/thumbsup", { method: "POST" });
       const data = await response.json();
       setKudoCount(data.count || 0);
@@ -127,9 +130,8 @@ export default function ContactSection() {
   };
 
   const channels = [
-    { href: `mailto:${profile.email}`, icon: Mail, title: "Email", text: profile.email },
-    { href: profile.linkedin, icon: Linkedin, title: "LinkedIn", text: "Connect and endorse", external: true },
-    { href: profile.booking, icon: Calendar, title: "Book a coffee chat", text: "30 min on cal.com - no agenda needed", external: true },
+    { href: profile.linkedin, icon: Linkedin, title: "LinkedIn", text: "Connect and endorse", external: true, event: "LinkedIn click" },
+    { href: profile.booking, icon: Calendar, title: "Book a coffee chat", text: "30 min on cal.com - no agenda needed", external: true, event: "Book a call click" },
   ];
 
   const topics = ["Factory connectivity", "OT/IT integration", "Scaling IoT", "Industrial AI", "Something else"];
@@ -226,11 +228,12 @@ export default function ContactSection() {
           transition={{ duration: 0.55, delay: 0.08 }}
           className="flex flex-col gap-3 lg:pt-16"
         >
-          {channels.map(({ href, icon: Icon, title, text, external }) => (
+          {channels.map(({ href, icon: Icon, title, text, external, event }) => (
             <a
               key={title}
               href={href}
               {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+              onClick={() => track(event, { from: "contact section" })}
               className="panel panel-hover group flex items-center gap-4 p-5"
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--line-strong)] bg-[var(--ink-800)] text-[var(--cyan)]">

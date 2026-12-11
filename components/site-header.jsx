@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { profile } from "../content/site";
@@ -48,7 +49,7 @@ export default function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <a href={profile.booking} target="_blank" rel="noreferrer" className="btn btn-primary hidden !px-4 !py-2 text-[0.8rem] sm:inline-flex">
+          <a href={profile.booking} target="_blank" rel="noreferrer" onClick={() => track("Book a call click", { from: "header" })} className="btn btn-primary hidden !px-4 !py-2 text-[0.8rem] sm:inline-flex">
             Book a call
           </a>
           <button
@@ -70,7 +71,7 @@ export default function SiteHeader() {
               {l.label}
             </a>
           ))}
-          <a href={profile.booking} target="_blank" rel="noreferrer" className="btn btn-primary mt-2 justify-center">
+          <a href={profile.booking} target="_blank" rel="noreferrer" onClick={() => track("Book a call click", { from: "mobile menu" })} className="btn btn-primary mt-2 justify-center">
             Book a call
           </a>
         </nav>

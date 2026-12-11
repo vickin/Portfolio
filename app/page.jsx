@@ -288,9 +288,6 @@ export default function Home() {
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="transition hover:text-[var(--heading)]">
               LinkedIn
             </a>
-            <a href={`mailto:${profile.email}`} className="transition hover:text-[var(--heading)]">
-              Email
-            </a>
             <span>{profile.location}</span>
           </div>
         </div>
