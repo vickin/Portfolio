@@ -201,7 +201,7 @@ export const education = [
   },
   {
     degree: "BE, Electronics and Instrumentation Engineering",
-    school: "",
+    school: "Affiliated to Anna University",
     year: "2013",
   },
 ];
