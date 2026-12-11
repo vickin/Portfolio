@@ -177,14 +177,12 @@ export default function Home() {
 
         {/* ------------------------------------------------------- Experience */}
         <section id="experience" className="paper py-24 md:py-32">
-          <div className="shell mb-20 md:mb-28">
-            <Reveal className="mb-10 max-w-3xl">
+          <div className="shell mb-16 md:mb-24">
+            <Reveal className="mb-4 max-w-3xl">
               <p className="kicker mb-5">Career journey</p>
               <h2 className="h-section text-balance text-[var(--paper-ink)]">From measuring signals to running smart factories.</h2>
             </Reveal>
-            <Reveal>
-              <Journey />
-            </Reveal>
+            <Journey />
           </div>
           <div className="shell grid gap-12 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
