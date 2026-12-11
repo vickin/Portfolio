@@ -336,3 +336,91 @@ header {
     scroll-behavior: auto !important;
   }
 }
+
+/* Career journey strip */
+.journey-track {
+  scrollbar-width: thin;
+  scrollbar-color: var(--paper-line) transparent;
+  overscroll-behavior-x: contain;
+}
+
+.journey-track:focus-visible {
+  outline-offset: -2px;
+}
+
+.j-trace {
+  stroke-dasharray: 6 4;
+  animation: j-dash 3s linear infinite;
+}
+
+.j-flow {
+  animation: j-dash 2.4s linear infinite;
+}
+
+@keyframes j-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.j-needle {
+  transform-origin: 96px 104px;
+  animation: j-needle 4s ease-in-out infinite;
+}
+
+@keyframes j-needle {
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+.j-blink {
+  animation: j-blink 1.6s steps(2, start) infinite;
+}
+
+.j-blink-b {
+  animation: j-blink 2.3s steps(2, start) infinite;
+}
+
+@keyframes j-blink {
+  to {
+    opacity: 0.25;
+  }
+}
+
+.j-conveyor {
+  animation: j-conveyor 6s linear infinite;
+}
+
+@keyframes j-conveyor {
+  to {
+    transform: translateX(80px);
+  }
+}
+
+.j-arm {
+  transform-origin: 244px 118px;
+  animation: j-arm 6s ease-in-out infinite;
+}
+
+@keyframes j-arm {
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+.j-pulse {
+  transform-origin: 160px 100px;
+  animation: j-pulse 2.4s ease-out infinite;
+}
+
+@keyframes j-pulse {
+  from {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}

@@ -1,6 +1,7 @@
 import { ArrowRight, Cpu, Factory, Gauge, MapPin, Network, Users, Workflow } from "lucide-react";
 import Image from "next/image";
 import FactoryStack from "../components/illustrations/factory-stack";
+import Journey from "../components/sections/journey";
 import ContactSection from "../components/sections/contact-section";
 import MetricsGrid from "../components/sections/metrics-grid";
 import SiteHeader from "../components/site-header";
@@ -176,6 +177,15 @@ export default function Home() {
 
         {/* ------------------------------------------------------- Experience */}
         <section id="experience" className="paper py-24 md:py-32">
+          <div className="shell mb-20 md:mb-28">
+            <Reveal className="mb-10 max-w-3xl">
+              <p className="kicker mb-5">Career journey</p>
+              <h2 className="h-section text-balance text-[var(--paper-ink)]">From measuring signals to running smart factories.</h2>
+            </Reveal>
+            <Reveal>
+              <Journey />
+            </Reveal>
+          </div>
           <div className="shell grid gap-12 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
               <p className="kicker mb-5">Experience</p>

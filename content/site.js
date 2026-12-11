@@ -235,3 +235,49 @@ export const education = [
     year: "2013",
   },
 ];
+
+// Illustrated career chapters (art keys map to components/illustrations/journey-art.jsx).
+export const journey = [
+  {
+    art: "instrumentation",
+    place: "India",
+    when: "Up to 2013",
+    title: "Foundations in instrumentation",
+    text: "BE in Electronics and Instrumentation Engineering - sensors, signals, and measurement, where every factory data story starts.",
+  },
+  {
+    art: "control",
+    place: "Milan",
+    when: "2016",
+    title: "MSc in Automation and Control",
+    text: "Politecnico di Milano - control theory and automation, the maths behind every closed loop on the shop floor.",
+  },
+  {
+    art: "cabinet",
+    place: "Italy",
+    when: "2016 - 2019",
+    title: "Controls, SCADA and MES",
+    text: "PLC commissioning, SCADA, and MES rollouts in automotive and appliance manufacturing - ISA-95 Level 0-4 from the ground up.",
+  },
+  {
+    art: "robotics",
+    place: "Europe",
+    when: "2020 - 2023",
+    title: "Automation and robotics at scale",
+    text: "At Amazon: robotics and automation from prototype to production across 5 European fulfilment sites, plus €800K+ in infrastructure savings.",
+  },
+  {
+    art: "network",
+    place: "Europe",
+    when: "2023 - 2024",
+    title: "Scaling Industry 4.0",
+    text: "At Magna: IoT to 85% of European plants in 9 months across 19 sites, on a standard MQTT and Unified Namespace data model.",
+  },
+  {
+    art: "smart",
+    place: "Global",
+    when: "2024 - Present",
+    title: "Smart factory leadership",
+    text: "Real-time OEE visibility, condition monitoring with SPC, high-frequency asset monitoring, and sustainability - with a 17-person Centre of Excellence.",
+  },
+];
