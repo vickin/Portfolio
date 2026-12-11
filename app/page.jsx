@@ -1,342 +1,300 @@
-import {
-  BarChart3,
-  Cloud,
-  Cog,
-  Cpu,
-  Factory,
-  Globe2,
-  Network,
-  Sparkles,
-  Target,
-  TrendingUp,
-  Users,
-  Workflow,
-} from "lucide-react";
+import { ArrowRight, Cpu, Factory, Gauge, MapPin, Network, Users, Workflow } from "lucide-react";
 import Image from "next/image";
-import IndustrialNetwork from "../components/illustrations/industrial-network";
+import FactoryStack from "../components/illustrations/factory-stack";
 import ContactSection from "../components/sections/contact-section";
 import MetricsGrid from "../components/sections/metrics-grid";
+import SiteHeader from "../components/site-header";
 import Reveal from "../components/ui/reveal";
+import { approach, capabilities, education, now, profile, thesis, timeline, toolkit, work } from "../content/site";
 
-const timeline = [
-  {
-    logo: "MI",
-    company: "Magna International",
-    years: "2024-Present",
-    role: "IoT & Smart Factory Solutions Manager",
-    impact:
-      "Steering 3 AI/IoT use cases to $2.3M in tracked EBIT impact within a $19.7M programme independently validated by McKinsey; grew the India CoE from 3 to 17 people.",
-    tags: ["Industrial AI", "IIoT", "CoE Leadership"],
-    current: true,
-  },
-  {
-    logo: "MI",
-    company: "Magna International",
-    years: "2023-24",
-    role: "Regional Industry 4.0 Lead, Europe",
-    impact:
-      "Scaled IoT to 85% of European plants in 9 months across 19 Body & Chassis sites, standardising factory data models on MQTT and Unified Namespace.",
-    tags: ["Industry 4.0", "MQTT/UNS", "Programme Lead"],
-  },
-  {
-    logo: "AZ",
-    company: "Amazon",
-    years: "2021-23",
-    role: "Systems Development Engineer II",
-    impact:
-      "Took robotics and automation from prototype to production across 5 European fulfilment sites - 40% cost savings, 20% faster deployment.",
-    tags: ["Robotics", "Automation", "Systems"],
-  },
-  {
-    logo: "AZ",
-    company: "Amazon",
-    years: "2020-21",
-    role: "Automation Engineer / SME Control Systems",
-    impact:
-      "Delivered automation upgrades generating €800K+ in infrastructure savings while restoring peak-season throughput.",
-    tags: ["Controls", "SCADA", "Automation"],
-  },
-  {
-    logo: "EC",
-    company: "Early Career, Italy",
-    years: "2016-19",
-    role: "MES, Automation & Controls Engineer",
-    impact:
-      "Built ISA-95 Level 0-4 foundations across Cannon Automata, Whirlpool, P&C Automation, and Autoware - PLC commissioning, SCADA, and MES rollouts in automotive and appliance manufacturing.",
-    tags: ["MES", "SCADA", "PLC"],
-    muted: true,
-  },
-];
+const icons = { Cpu, Factory, Gauge, Network, Users, Workflow };
 
-const capabilities = [
-  {
-    icon: Factory,
-    title: "Digital Manufacturing Strategy",
-    description: "Turning plant-level pain points into funded, prioritised Industry 4.0 and AI roadmaps.",
-  },
-  {
-    icon: Network,
-    title: "OT/IT Integration",
-    description: "Standardising factory data models on MQTT, Unified Namespace, and ISA-95 for consistent OT/IT data flow.",
-  },
-  {
-    icon: Cpu,
-    title: "Applied Industrial AI",
-    description: "Condition-based monitoring, real-time SPC, and predictive maintenance use cases proven on the shop floor.",
-  },
-  {
-    icon: Cloud,
-    title: "Data & Visibility Platforms",
-    description: "Grafana and Power BI observability giving plant teams real-time, self-serve production visibility.",
-  },
-  {
-    icon: Users,
-    title: "Centre of Excellence Leadership",
-    description: "Built and scaled a delivery organisation from 3 to 17 across engineers, analysts, and partners.",
-  },
-  {
-    icon: Workflow,
-    title: "Executive Programme Delivery",
-    description: "Engaging Directors and VPs to prioritise, fund, and scale programmes across 100+ divisions.",
-  },
-];
-
-const nowItems = [
-  {
-    label: "Active · Magna Global",
-    title: "Scaling to 200+ divisions",
-    text: "Deploying real-time production observability across Magna's global manufacturing divisions, scaling toward 200+ by end of 2026.",
-  },
-  {
-    label: "Building · India CoE",
-    title: "Smart Factory Centre of Excellence",
-    text: "Leading a 17-person Centre of Excellence - engineers, analysts, and partners - grown from 3 in two years.",
-  },
-  {
-    label: "Learning · Certifications",
-    title: "OT Cybersecurity & Cloud Architecture",
-    text: "Pursuing ISA CSSA and Azure Industrial IoT credentials to complement operational depth.",
-  },
-  {
-    label: "Thinking · Next chapter",
-    title: "VP / Global DX Lead in Europe",
-    text: "Actively exploring principal-level digital transformation advisory roles at multinationals.",
-  },
-];
-
-const projects = [
-  {
-    title: "Global Plant Visibility Programme",
-    teaser: "Grafana observability connecting machine-level data to plant and executive decisions across global factories.",
-  },
-  {
-    title: "Smart Factory Rollout Playbook",
-    teaser: "The MQTT/Unified Namespace data-standardisation model that scaled IoT to 85% of European plants in 9 months.",
-  },
-  {
-    title: "Industrial AI to EBIT Impact",
-    teaser: "Condition-based monitoring, SPC, and invoice automation use cases behind $2.3M in McKinsey-validated EBIT impact.",
-  },
-];
+function SectionHeading({ kicker, title, children, className = "" }) {
+  return (
+    <Reveal className={`mb-12 max-w-3xl md:mb-16 ${className}`}>
+      <p className="kicker mb-5">{kicker}</p>
+      <h2 className="h-section text-balance">{title}</h2>
+      {children ? <p className="mt-5 max-w-[62ch] text-base leading-8 text-[var(--text-soft)]">{children}</p> : null}
+    </Reveal>
+  );
+}
 
 export default function Home() {
+  const marqueeItems = [...profile.focus, ...toolkit];
+
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-white/88 backdrop-blur">
-        <div className="section-shell flex h-16 items-center justify-between">
-          <p className="font-[var(--font-display)] text-sm font-semibold tracking-[0.08em] text-slate-900">Vignesh Nagarajan</p>
-          <nav aria-label="Primary" className="hidden gap-6 text-xs uppercase tracking-[0.12em] text-slate-600 md:flex">
-            <a href="#metrics" className="transition hover:text-[var(--accent)]">Metrics</a>
-            <a href="#journey" className="transition hover:text-[var(--accent)]">Experience</a>
-            <a href="#capabilities" className="transition hover:text-[var(--accent)]">Capabilities</a>
-            <a href="#connect" className="transition hover:text-[var(--accent)]">Connect</a>
-          </nav>
-        </div>
-      </header>
+    <>
+      <SiteHeader />
+      <main id="top" className="overflow-x-clip">
+        {/* ---------------------------------------------------------------- Hero */}
+        <section className="relative pb-20 pt-32 md:pb-28 md:pt-40">
+          <div aria-hidden="true" className="blueprint absolute inset-0" />
+          <div aria-hidden="true" className="glow-orb -top-32 left-[-10%] h-[520px] w-[520px] bg-[rgba(79,125,255,0.18)]" />
+          <div aria-hidden="true" className="glow-orb right-[-5%] top-24 h-[420px] w-[420px] bg-[rgba(56,214,245,0.12)]" />
 
-      <section className="grid-blueprint border-b border-[var(--line)] py-16 md:py-24">
-        <div className="section-shell grid items-start gap-12 lg:grid-cols-[1.04fr_0.96fr]">
-          <Reveal>
-            <div className="reading-width">
-              <p className="mb-5 inline-flex items-center rounded-full border border-slate-200 bg-[var(--surface-soft)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-                Open to relocation · Europe preferred
+          <div className="shell relative grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-16">
+            <Reveal>
+              <div className="mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--line-strong)] bg-[var(--glass)] py-1.5 pl-3 pr-4 text-[0.8rem] text-[var(--text-soft)] backdrop-blur">
+                <span className="live-dot" aria-hidden="true" />
+                <span>
+                  Currently <span className="text-[var(--heading)]">{profile.currentRole}</span> at {profile.currentCompany}
+                </span>
+              </div>
+
+              <p className="mb-4 font-mono text-[0.75rem] uppercase tracking-[0.2em] text-[var(--text-dim)]">
+                {profile.name} · {profile.title}
               </p>
-              <h1 className="text-balance mb-5 text-5xl font-semibold leading-[0.9] tracking-[-0.03em] text-slate-950 md:text-[4.8rem]">
-                Vignesh Nagarajan
+
+              <h1 className="text-balance mb-7 text-[2.9rem] font-semibold leading-[0.98] tracking-[-0.045em] text-[var(--heading)] sm:text-6xl lg:text-[4.6rem]">
+                Bridging the shop floor and <span className="text-gradient">the boardroom.</span>
               </h1>
-              <p className="mb-4 text-xs uppercase tracking-[0.17em] text-slate-500">Smart Factory & Digital Manufacturing Leader · Industry 4.0 · Industrial AI</p>
-              <p className="text-pretty mb-8 max-w-[68ch] text-[1.03rem] leading-8 text-slate-600">
-                I turn shop-floor pain points into funded, scalable Industry 4.0 and AI programmes - delivering $2.3M+ in tracked EBIT impact across 100+ manufacturing divisions in Europe, North America, and China.
-              </p>
-              <div className="mb-8 flex flex-wrap gap-3">
-                <a href="#connect" className="rounded-xl border border-transparent bg-[var(--accent)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--accent-strong)]">
-                  Let&apos;s connect
+
+              <p className="text-pretty mb-9 max-w-[60ch] text-[1.08rem] leading-8 text-[var(--text-soft)]">{profile.intro}</p>
+
+              <div className="mb-10 flex flex-wrap gap-3">
+                <a href="#connect" className="btn btn-primary">
+                  Let&apos;s talk <ArrowRight size={16} aria-hidden="true" />
                 </a>
-                <a href="#projects" className="rounded-xl border border-[var(--accent)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)] transition hover:bg-[var(--accent-soft)]">
-                  View my work
+                <a href="#work" className="btn btn-ghost">
+                  See the work
                 </a>
               </div>
-              <div className="mb-5 executive-card flex w-fit items-center gap-4 p-3 pr-4">
-                <div className="h-14 w-14 overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-                  <Image src="/profile.png" alt="Vignesh Nagarajan" width={56} height={56} className="h-full w-full object-cover" priority />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">Chennai, India</p>
-                  <p className="text-xs uppercase tracking-[0.12em] text-slate-500">Available Globally</p>
-                </div>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--text-dim)]">
+                <span className="inline-flex items-center gap-2">
+                  <MapPin size={15} aria-hidden="true" className="text-[var(--cyan)]" /> {profile.location}
+                </span>
+                <span>{profile.availability}</span>
               </div>
+            </Reveal>
 
-              <div className="grid gap-2 text-[11px] uppercase tracking-[0.14em] text-slate-500 sm:grid-cols-3">
-                <div className="executive-card flex items-center gap-2 px-3 py-2"><Target size={14} className="text-[var(--accent)]" /> Industry 4.0</div>
-                <div className="executive-card flex items-center gap-2 px-3 py-2"><TrendingUp size={14} className="text-[var(--accent)]" /> Global Delivery</div>
-                <div className="executive-card flex items-center gap-2 px-3 py-2"><Sparkles size={14} className="text-[var(--accent)]" /> AI + Operations</div>
+            <Reveal delay={0.1}>
+              <div className="panel p-5 shadow-[0_40px_120px_-40px_rgba(56,214,245,0.35)] md:p-6">
+                <div className="mb-6 flex items-center gap-4 border-b border-[var(--line)] pb-5">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[var(--line-strong)]">
+                    <Image src="/portrait.jpg" alt={profile.name} fill sizes="64px" className="object-cover object-top" priority />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-base font-semibold text-[var(--heading)]">{profile.name}</p>
+                    <p className="truncate text-sm text-[var(--text-soft)]">{profile.title}</p>
+                  </div>
+                </div>
+                <FactoryStack />
               </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <IndustrialNetwork />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="problem" className="section-band-white border-b border-[var(--line)] py-24">
-        <div className="section-shell">
-          <Reveal className="reading-width">
-            <p className="section-kicker">Problem statement</p>
-            <h2 className="section-title">
-              Digital transformation stalls at the gap between the shop floor and the boardroom.
-            </h2>
-            <p className="section-body text-pretty">
-              The barrier is rarely the technology itself. It is translating plant-level pain points - across decentralised, multi-process manufacturing environments - into funded, scalable programmes that both operators and executives trust. That translation is where I operate, adapting each solution to a facility's specific operational, data, and organisational realities rather than forcing a uniform approach.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="metrics" className="section-band-light border-b border-[var(--line)] py-24">
-        <div className="section-shell">
-          <Reveal className="mb-8 reading-width">
-            <p className="section-kicker">Metrics</p>
-            <h2 className="section-title">Executive scale in numbers</h2>
-          </Reveal>
-          <MetricsGrid />
-        </div>
-      </section>
-
-      <section id="journey" className="section-band-white border-b border-[var(--line)] py-24">
-        <div className="section-shell">
-          <Reveal className="mb-8 reading-width">
-            <p className="section-kicker">Experience timeline</p>
-            <h2 className="section-title">Career path</h2>
-          </Reveal>
-          <div className="relative border-l border-slate-200/90 pl-1 md:pl-2">
-            {timeline.map((item, index) => (
-              <Reveal key={item.role} delay={index * 0.04} className="relative mb-4 pl-8 md:pl-9">
-                <article
-                  className={`executive-card p-5 md:p-6 ${item.current ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "bg-white"} ${item.muted ? "opacity-65" : ""}`}
-                >
-                  <div className="absolute -left-[1.22rem] top-6 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[11px] font-semibold tracking-wide text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,0.08)]">
-                    {item.logo}
-                  </div>
-                  <div className="mb-3 flex items-center justify-between gap-4">
-                    <h3 className="text-base font-semibold text-slate-900">{item.company}</h3>
-                    <p className="text-xs uppercase tracking-[0.14em] text-slate-500">{item.years}</p>
-                  </div>
-                  <p className="mb-1 text-sm font-medium text-slate-800 md:text-[0.96rem]">{item.role}</p>
-                  <p className="mb-4 text-sm leading-7 text-slate-600">{item.impact}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {item.tags.map((tag) => (
-                      <span key={tag} className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] uppercase tracking-[0.1em] text-slate-500">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+            </Reveal>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="capabilities" className="section-band-dark border-b border-[#12284a] py-24">
-        <div className="section-shell">
-          <Reveal className="mb-8 reading-width">
-            <p className="section-kicker">Capabilities</p>
-            <h2 className="section-title">Where shop-floor operations, data, AI, and executive strategy meet</h2>
-          </Reveal>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <Reveal key={item.title} delay={index * 0.03}>
-                  <article className="executive-card !border-[#1d3e6f] !bg-[#10254a] p-5 md:p-6 hover:!border-[#325f9f] hover:!bg-[#132c56]">
-                    <Icon size={18} className="mb-3 text-[#8fb8ff]" aria-hidden="true" />
-                    <h3 className="mb-2 text-base font-semibold text-[#edf3ff]">{item.title}</h3>
-                    <p className="text-sm leading-7 text-[#b7c6df]">{item.description}</p>
+        {/* ---------------------------------------------------------- Marquee */}
+        <section aria-label="Focus areas and toolkit" className="border-y border-[var(--line)] bg-[var(--ink-900)] py-5">
+          <div className="marquee overflow-hidden">
+            <div className="marquee-track">
+              {[...marqueeItems, ...marqueeItems].map((item, i) => (
+                <span key={`${item}-${i}`} className="chip" aria-hidden={i >= marqueeItems.length ? "true" : undefined}>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ----------------------------------------------------------- Impact */}
+        <section id="impact" className="py-24 md:py-32">
+          <div className="shell">
+            <SectionHeading kicker="Impact" title="Executive scale, measured in outcomes." />
+            <MetricsGrid />
+          </div>
+        </section>
+
+        {/* ----------------------------------------------------------- Thesis */}
+        <section id="problem" className="relative border-y border-[var(--line)] bg-[var(--ink-900)] py-24 md:py-32">
+          <div aria-hidden="true" className="glow-orb left-1/2 top-1/2 h-[360px] w-[640px] -translate-x-1/2 -translate-y-1/2 bg-[rgba(79,125,255,0.1)]" />
+          <div className="shell relative grid gap-10 lg:grid-cols-[0.35fr_0.65fr]">
+            <Reveal>
+              <p className="kicker">{thesis.kicker}</p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="text-balance mb-10 text-[2rem] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--heading)] md:text-[3rem]">
+                {thesis.title}
+              </h2>
+              <div className="grid gap-6 md:grid-cols-2">
+                {thesis.body.map((p) => (
+                  <p key={p.slice(0, 24)} className="text-pretty text-base leading-8 text-[var(--text-soft)]">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* --------------------------------------------------------- Approach */}
+        <section id="approach" className="py-24 md:py-32">
+          <div className="shell">
+            <SectionHeading kicker="Approach" title="From one plant's pain point to a global programme.">
+              A repeatable path that keeps operators and executives aligned at every stage.
+            </SectionHeading>
+            <div className="relative">
+            <span aria-hidden="true" className="absolute left-0 right-0 top-[2.15rem] hidden h-px bg-gradient-to-r from-[var(--cyan)]/60 via-[var(--line-strong)] to-transparent lg:block" />
+            <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {approach.map((s, i) => (
+                <Reveal as="li" key={s.step} delay={i * 0.06} className="relative h-full">
+                    <span className="relative z-10 mb-6 grid h-[4.3rem] w-[4.3rem] place-items-center rounded-2xl border border-[var(--line-strong)] bg-[var(--ink-850)] font-mono text-lg font-medium text-[var(--cyan)]">
+                      {s.step}
+                    </span>
+                    <h3 className="mb-2 text-xl font-semibold tracking-tight text-[var(--heading)]">{s.title}</h3>
+                    <p className="text-sm leading-7 text-[var(--text-soft)]">{s.text}</p>
+                </Reveal>
+              ))}
+            </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* ----------------------------------------------------- Capabilities */}
+        <section id="capabilities" className="border-t border-[var(--line)] py-24 md:py-32">
+          <div className="shell">
+            <SectionHeading kicker="Capabilities" title="Where operations, data, AI and executive strategy meet." />
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {capabilities.map((c, i) => {
+                const Icon = icons[c.icon];
+                return (
+                  <Reveal key={c.title} delay={i * 0.04}>
+                    <article className="panel panel-hover group h-full p-6 md:p-7">
+                      <span className="mb-6 grid h-11 w-11 place-items-center rounded-xl border border-[var(--line-strong)] bg-[var(--cyan-soft)] text-[var(--cyan)] transition group-hover:shadow-[0_0_30px_-4px_var(--cyan)]">
+                        <Icon size={20} aria-hidden="true" />
+                      </span>
+                      <h3 className="mb-2 text-lg font-semibold tracking-tight text-[var(--heading)]">{c.title}</h3>
+                      <p className="text-sm leading-7 text-[var(--text-soft)]">{c.description}</p>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------- Experience */}
+        <section id="experience" className="paper py-24 md:py-32">
+          <div className="shell grid gap-12 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <p className="kicker mb-5">Experience</p>
+              <h2 className="h-section text-balance mb-5 text-[var(--paper-ink)]">A decade from the control cabinet to global programmes.</h2>
+              <p className="max-w-[44ch] text-base leading-8 text-[var(--paper-muted)]">
+                PLCs and MES in Italy, robotics at Amazon, and Industry 4.0 programme leadership at Magna International.
+              </p>
+              <div className="mt-10">
+                <p className="mb-4 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--paper-muted)]">Education</p>
+                <ul className="space-y-3">
+                  {education.map((e) => (
+                    <li key={e.degree} className="rounded-xl border border-[var(--paper-line)] bg-white p-4">
+                      <p className="text-[0.95rem] font-semibold leading-snug text-[var(--paper-ink)]">{e.degree}</p>
+                      <p className="mt-1 text-sm text-[var(--paper-muted)]">
+                        {[e.school, e.year].filter(Boolean).join(" · ")}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
+            <ol className="relative border-l border-[var(--paper-line)]">
+              {timeline.map((t, i) => (
+                <Reveal as="li" key={t.role} delay={i * 0.04} className="relative pb-10 pl-8 last:pb-0 md:pl-10">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 ${
+                        t.current ? "border-[#0b7ea0] bg-[#38d6f5] shadow-[0_0_0_5px_rgba(56,214,245,0.2)]" : "border-[#9fb0c8] bg-[var(--paper)]"
+                      }`}
+                    />
+                    <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-[var(--paper-muted)]">{t.years}</p>
+                      {t.current && (
+                        <span className="rounded-full bg-[#0b7ea0] px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white">Current</span>
+                      )}
+                    </div>
+                    <h3 className="text-xl font-semibold tracking-tight text-[var(--paper-ink)]">{t.role}</h3>
+                    <p className="mb-3 text-sm font-medium text-[#0b7ea0]">{t.company}</p>
+                    <p className="text-pretty mb-4 max-w-[62ch] text-[0.95rem] leading-7 text-[var(--paper-muted)]">{t.impact}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {t.tags.map((tag) => (
+                        <span key={tag} className="rounded-full border border-[var(--paper-line)] bg-white px-2.5 py-1 font-mono text-[0.68rem] text-[var(--paper-muted)]">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------- Work */}
+        <section id="work" className="py-24 md:py-32">
+          <div className="shell">
+            <SectionHeading kicker="Selected work" title="Strategic workstreams." />
+            <div className="grid gap-4 lg:grid-cols-3">
+              {work.map((w, i) => (
+                <Reveal key={w.title} delay={i * 0.06}>
+                  <article className="panel panel-hover group flex h-full flex-col overflow-hidden p-7 md:p-8">
+                    <div aria-hidden="true" className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[rgba(56,214,245,0.08)] blur-2xl transition group-hover:bg-[rgba(56,214,245,0.16)]" />
+                    <span className="mb-10 font-mono text-sm text-[var(--cyan)]">{w.index}</span>
+                    <h3 className="text-balance mb-3 text-2xl font-semibold leading-tight tracking-tight text-[var(--heading)]">{w.title}</h3>
+                    <p className="mb-8 text-sm leading-7 text-[var(--text-soft)]">{w.summary}</p>
+                    <div className="mt-auto flex flex-wrap gap-2">
+                      {w.tags.map((tag) => (
+                        <span key={tag} className="chip">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </article>
                 </Reveal>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="now" className="section-band-white border-b border-[var(--line)] py-24">
-        <div className="section-shell">
-          <Reveal className="mb-8 reading-width">
-            <p className="section-kicker">Current focus</p>
-            <h2 className="section-title">Right now</h2>
-            <p className="section-body text-sm">Live bets, active builds, and things occupying my thinking.</p>
-          </Reveal>
-          <div className="grid gap-4 md:grid-cols-2">
-            {nowItems.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.04}>
-                <article className="executive-card p-5 md:p-6">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">{item.label}</p>
-                  <h3 className="mb-2 text-[1.03rem] font-semibold text-slate-900">{item.title}</h3>
-                  <p className="text-sm leading-7 text-slate-600">{item.text}</p>
-                </article>
-              </Reveal>
-            ))}
+        {/* -------------------------------------------------------------- Now */}
+        <section id="now" className="border-t border-[var(--line)] bg-[var(--ink-900)] py-24 md:py-32">
+          <div className="shell">
+            <SectionHeading kicker="Right now" title="What I am focused on." />
+            <div className="grid gap-px overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--line)] md:grid-cols-3">
+              {now.map((n, i) => (
+                <Reveal key={n.title} delay={i * 0.05} className="bg-[var(--ink-900)]">
+                  <article className="h-full p-7 md:p-9">
+                    <p className="mb-4 inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--amber)]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--amber)]" aria-hidden="true" />
+                      {n.label}
+                    </p>
+                    <h3 className="mb-2 text-xl font-semibold tracking-tight text-[var(--heading)]">{n.title}</h3>
+                    <p className="text-sm leading-7 text-[var(--text-soft)]">{n.text}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="projects" className="section-band-light border-b border-[var(--line)] py-24">
-        <div className="section-shell">
-          <Reveal className="mb-8 reading-width">
-            <p className="section-kicker">Projects teaser</p>
-            <h2 className="section-title">Strategic workstreams</h2>
-          </Reveal>
-          <div className="grid gap-4 md:grid-cols-3">
-            {projects.map((project, index) => (
-              <Reveal key={project.title} delay={index * 0.04}>
-                <article className="executive-card p-5 md:p-6">
-                  <div className="mb-3 flex items-center gap-2 text-[var(--accent)]">
-                    <BarChart3 size={16} aria-hidden="true" />
-                    <Cog size={16} aria-hidden="true" />
-                    <Globe2 size={16} aria-hidden="true" />
-                  </div>
-                  <h3 className="mb-2 text-[1.03rem] font-semibold text-slate-900">{project.title}</h3>
-                  <p className="text-sm leading-7 text-slate-600">{project.teaser}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+        <ContactSection />
+      </main>
 
-      <ContactSection />
-
-      <footer className="bg-[var(--bg)] py-8">
-        <div className="section-shell flex flex-col items-center justify-between gap-2 border-t border-[var(--line)] pt-6 text-center text-sm text-slate-600 md:flex-row md:text-left">
+      <footer className="border-t border-[var(--line)] py-10">
+        <div className="shell flex flex-col gap-4 text-sm text-[var(--text-dim)] md:flex-row md:items-center md:justify-between">
           <p>
-            <strong className="font-semibold text-slate-900">Vignesh Nagarajan</strong> · Smart Factory & Digital Manufacturing Leader
+            <span className="font-semibold text-[var(--heading)]">{profile.name}</span> · {profile.title}
           </p>
-          <p>Chennai, India · Open to Europe</p>
+          <div className="flex items-center gap-5">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="transition hover:text-[var(--heading)]">
+              LinkedIn
+            </a>
+            <a href={`mailto:${profile.email}`} className="transition hover:text-[var(--heading)]">
+              Email
+            </a>
+            <span>{profile.location}</span>
+          </div>
         </div>
       </footer>
-    </main>
+    </>
   );
 }

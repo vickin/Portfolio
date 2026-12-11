@@ -5,6 +5,17 @@
 
 ---
 
+## Editing content
+
+All copy (profile, metrics, timeline, capabilities, work, education, contact links) lives in `content/site.js`.
+Edit text there; the layout in `app/page.jsx` reads from it. Only add facts that are confirmed.
+
+## Theme
+
+The site ships a dark theme by default with a light/dark switch in the header (`components/theme-toggle.jsx`).
+Both palettes are CSS custom properties in `app/globals.css` (`:root` and `:root[data-theme="light"]`).
+The choice is saved in `localStorage` and applied before paint by a small script in `app/layout.jsx`.
+
 ## Tech Stack
 
 | Layer | Technology | Version |
