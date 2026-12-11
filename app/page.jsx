@@ -187,7 +187,7 @@ export default function Home() {
                 <p className="mb-4 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--paper-muted)]">Education</p>
                 <ul className="space-y-3">
                   {education.map((e) => (
-                    <li key={e.degree} className="rounded-xl border border-[var(--paper-line)] bg-white p-4">
+                    <li key={e.degree} className="rounded-xl border border-[var(--paper-line)] bg-[var(--paper-card)] p-4">
                       <p className="text-[0.95rem] font-semibold leading-snug text-[var(--paper-ink)]">{e.degree}</p>
                       <p className="mt-1 text-sm text-[var(--paper-muted)]">
                         {[e.school, e.year].filter(Boolean).join(" · ")}
@@ -204,21 +204,21 @@ export default function Home() {
                     <span
                       aria-hidden="true"
                       className={`absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 ${
-                        t.current ? "border-[#0b7ea0] bg-[#38d6f5] shadow-[0_0_0_5px_rgba(56,214,245,0.2)]" : "border-[#9fb0c8] bg-[var(--paper)]"
+                        t.current ? "border-[var(--paper-accent)] bg-[#38d6f5] shadow-[0_0_0_5px_rgba(56,214,245,0.2)]" : "border-[var(--paper-dot)] bg-[var(--paper)]"
                       }`}
                     />
                     <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-[var(--paper-muted)]">{t.years}</p>
                       {t.current && (
-                        <span className="rounded-full bg-[#0b7ea0] px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white">Current</span>
+                        <span className="rounded-full bg-[var(--paper-accent)] px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--paper)]">Current</span>
                       )}
                     </div>
                     <h3 className="text-xl font-semibold tracking-tight text-[var(--paper-ink)]">{t.role}</h3>
-                    <p className="mb-3 text-sm font-medium text-[#0b7ea0]">{t.company}</p>
+                    <p className="mb-3 text-sm font-medium text-[var(--paper-accent)]">{t.company}</p>
                     <p className="text-pretty mb-4 max-w-[62ch] text-[0.95rem] leading-7 text-[var(--paper-muted)]">{t.impact}</p>
                     <div className="flex flex-wrap gap-2">
                       {t.tags.map((tag) => (
-                        <span key={tag} className="rounded-full border border-[var(--paper-line)] bg-white px-2.5 py-1 font-mono text-[0.68rem] text-[var(--paper-muted)]">
+                        <span key={tag} className="rounded-full border border-[var(--paper-line)] bg-[var(--paper-card)] px-2.5 py-1 font-mono text-[0.68rem] text-[var(--paper-muted)]">
                           {tag}
                         </span>
                       ))}
