@@ -116,8 +116,8 @@ export const timeline = [
     years: "2026 - Present",
     role: "Senior Manager, Smart Factory Solutions",
     impact:
-      "Smart factory solutions at Magna spanning real-time production visibility, condition-based monitoring with statistical process control, high-frequency asset monitoring, and sustainability.",
-    tags: ["Smart Factory", "Production Visibility", "CBM & SPC"],
+      "Leading Magna's Smart Factory Centre of Excellence - a 17-person team of engineers, analysts, and partners - and setting the direction for smart factory solutions across global divisions. Partnering with Directors and VPs to turn plant-level priorities into funded programmes: real-time production visibility, condition-based monitoring with SPC, high-frequency asset monitoring, and sustainability.",
+    tags: ["Leadership", "Smart Factory CoE", "Executive Partnering"],
     current: true,
   },
   {
