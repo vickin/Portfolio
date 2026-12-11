@@ -180,14 +180,16 @@ export const work = [
   {
     index: "03",
     title: "High-Frequency Asset Monitoring",
-    summary: "Condition monitoring for high-frequency assets on the shop floor.",
-    tags: ["Condition monitoring", "High-frequency data"],
+    summary:
+      "Monitoring vibration and other critical parameters on the individual components of CNC and rotating machines, finding patterns in sensor behaviour to enable condition-based maintenance of these assets.",
+    tags: ["Vibration", "CNC & rotating assets", "CBM"],
   },
   {
     index: "04",
-    title: "Sustainability",
-    summary: "Sustainability use cases within Magna's smart factory programme.",
-    tags: ["Sustainability"],
+    title: "Sustainability & Utilities Insight",
+    summary:
+      "Measuring utility consumption across a division and turning it into insights plant teams act on: cutting costs through savings and quantifying the CO2 emissions impact.",
+    tags: ["Utilities", "Cost savings", "CO2 impact"],
   },
   {
     index: "05",
