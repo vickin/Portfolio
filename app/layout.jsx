@@ -54,7 +54,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Vignesh Nagarajan",
-  jobTitle: "IoT & Smart Factory Solutions Manager",
+  jobTitle: "Senior Manager, Smart Factory Solutions",
   worksFor: { "@type": "Organization", name: "Magna International" },
   address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
   url: "https://vigneshnagarajan.com",

@@ -232,8 +232,8 @@ export default function Home() {
         {/* ------------------------------------------------------------- Work */}
         <section id="work" className="py-24 md:py-32">
           <div className="shell">
-            <SectionHeading kicker="Selected work" title="Strategic workstreams." />
-            <div className="grid gap-4 lg:grid-cols-3">
+            <SectionHeading kicker="Selected work" title="Selected programmes." />
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {work.map((w, i) => (
                 <Reveal key={w.title} delay={i * 0.06}>
                   <article className="panel panel-hover group flex h-full flex-col overflow-hidden p-7 md:p-8">

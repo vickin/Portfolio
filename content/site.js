@@ -8,7 +8,7 @@ export const profile = {
   initials: "VN",
   title: "Smart Factory & Digital Manufacturing Leader",
   focus: ["Industry 4.0", "Industrial AI", "OT/IT Integration"],
-  currentRole: "IoT & Smart Factory Solutions Manager",
+  currentRole: "Senior Manager, Smart Factory Solutions",
   currentCompany: "Magna International",
   location: "Chennai, India",
   availability: "Available globally",
@@ -113,12 +113,20 @@ export const toolkit = [
 export const timeline = [
   {
     company: "Magna International",
-    years: "2024 - Present",
+    years: "2026 - Present",
+    role: "Senior Manager, Smart Factory Solutions",
+    impact:
+      "Smart factory solutions at Magna spanning real-time production visibility, condition-based monitoring with statistical process control, high-frequency asset monitoring, and sustainability.",
+    tags: ["Smart Factory", "Production Visibility", "CBM & SPC"],
+    current: true,
+  },
+  {
+    company: "Magna International",
+    years: "2024 - 2026",
     role: "IoT & Smart Factory Solutions Manager",
     impact:
       "Steering 3 AI/IoT use cases to $2.3M in tracked EBIT impact within a $19.7M programme independently validated by McKinsey; grew the India CoE from 3 to 17 people.",
     tags: ["Industrial AI", "IIoT", "CoE Leadership"],
-    current: true,
   },
   {
     company: "Magna International",
@@ -157,18 +165,38 @@ export const timeline = [
 export const work = [
   {
     index: "01",
-    title: "Global Plant Visibility Programme",
-    summary: "Grafana observability connecting machine-level data to plant and executive decisions across global factories.",
-    tags: ["Observability", "Grafana", "Global rollout"],
+    title: "Real-time Production Visibility",
+    summary:
+      "Shop-floor observability showing Availability, Performance, Quality (APQ) and OEE in real time, together with live downtime states, connecting machine-level data to plant and executive decisions.",
+    tags: ["OEE", "APQ", "Downtime states"],
   },
   {
     index: "02",
+    title: "Condition-Based Monitoring & SPC",
+    summary:
+      "Condition-based monitoring combined with statistical process control, used together with real-time production visibility for broader shop-floor insights.",
+    tags: ["CBM", "SPC", "Combined insights"],
+  },
+  {
+    index: "03",
+    title: "High-Frequency Asset Monitoring",
+    summary: "Condition monitoring for high-frequency assets on the shop floor.",
+    tags: ["Condition monitoring", "High-frequency data"],
+  },
+  {
+    index: "04",
+    title: "Sustainability",
+    summary: "Sustainability use cases within Magna's smart factory programme.",
+    tags: ["Sustainability"],
+  },
+  {
+    index: "05",
     title: "Smart Factory Rollout Playbook",
     summary: "The MQTT/Unified Namespace data-standardisation model that scaled IoT to 85% of European plants in 9 months.",
     tags: ["MQTT", "Unified Namespace", "19 sites"],
   },
   {
-    index: "03",
+    index: "06",
     title: "Industrial AI to EBIT Impact",
     summary: "Condition-based monitoring, SPC, and invoice automation use cases behind $2.3M in McKinsey-validated EBIT impact.",
     tags: ["Industrial AI", "SPC", "$2.3M EBIT"],
