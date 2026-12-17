@@ -184,18 +184,18 @@ export default function Home() {
             <Reveal>
               <div className="relative">
               <span aria-hidden="true" className="glow-orb left-1/2 top-1/2 h-[320px] w-[620px] -translate-x-1/2 -translate-y-1/2 bg-[rgba(56,214,245,0.08)]" />
-              <ul className="relative mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-9 py-6 md:gap-x-14 md:gap-y-12">
+              <ul className="relative mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-7 py-6 md:gap-x-12 md:gap-y-10">
                 {leadAreas.map((area, i) => {
                   const Icon = icons[area.icon];
                   // Vary size, timing and phase so the items breathe out of step, like a living cloud.
-                  const size = ["text-xl md:text-2xl", "text-lg md:text-xl", "text-2xl md:text-[1.75rem]"][i % 3];
+                  const size = ["text-base md:text-lg", "text-[0.95rem] md:text-base", "text-lg md:text-xl"][i % 3];
                   return (
                     <li
                       key={area.title}
                       className="breathe relative flex items-center gap-2.5"
                       style={{ "--breathe-duration": `${5 + (i % 4) * 0.9}s`, "--breathe-delay": `${-(i * 0.73) % 5}s` }}
                     >
-                      <Icon size={i % 3 === 2 ? 26 : 22} aria-hidden="true" className="shrink-0 text-[var(--cyan)] drop-shadow-[0_0_12px_rgba(56,214,245,0.55)]" />
+                      <Icon size={i % 3 === 2 ? 20 : 17} aria-hidden="true" className="shrink-0 text-[var(--cyan)] drop-shadow-[0_0_12px_rgba(56,214,245,0.55)]" />
                       <span className={`${size} font-semibold sm:whitespace-nowrap tracking-tight text-[var(--heading)]`}>{area.title}</span>
                     </li>
                   );
