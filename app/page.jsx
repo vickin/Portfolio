@@ -1,13 +1,13 @@
-import { ArrowRight, Cpu, Factory, Gauge, MapPin, Network, Users, Workflow } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, Cpu, Factory, Gauge, MapPin, Network, TrendingUp, Users, Workflow } from "lucide-react";
 import Image from "next/image";
 import FactoryStack from "../components/illustrations/factory-stack";
 import ContactSection from "../components/sections/contact-section";
 import MetricsGrid from "../components/sections/metrics-grid";
 import SiteHeader from "../components/site-header";
 import Reveal from "../components/ui/reveal";
-import { approach, capabilities, education, now, profile, thesis, timeline, toolkit, work } from "../content/site";
+import { approach, capabilities, education, now, profile, stack, thesis, timeline, toolkit, work } from "../content/site";
 
-const icons = { Cpu, Factory, Gauge, Network, Users, Workflow };
+const icons = { Compass, Cpu, Factory, Gauge, Network, TrendingUp, Users, Workflow };
 
 function SectionHeading({ kicker, title, children, className = "" }) {
   return (
@@ -46,7 +46,7 @@ export default function Home() {
               </p>
 
               <h1 className="text-balance mb-7 text-[2.9rem] font-semibold leading-[0.98] tracking-[-0.045em] text-[var(--heading)] sm:text-6xl lg:text-[4.6rem]">
-                Bridging the shop floor and <span className="text-gradient">the boardroom.</span>
+                Technology that earns its place <span className="text-gradient">in the P&amp;L.</span>
               </h1>
 
               <p className="text-pretty mb-9 max-w-[60ch] text-[1.08rem] leading-8 text-[var(--text-soft)]">{profile.intro}</p>
@@ -131,8 +131,8 @@ export default function Home() {
         {/* --------------------------------------------------------- Approach */}
         <section id="approach" className="py-24 md:py-32">
           <div className="shell">
-            <SectionHeading kicker="Approach" title="From one plant's pain point to a global programme.">
-              A repeatable path that keeps operators and executives aligned at every stage.
+            <SectionHeading kicker="Approach" title="Business first, technology second, value always.">
+              A repeatable path from a business problem to a scaled use case, keeping operators and executives aligned at every stage.
             </SectionHeading>
             <div className="relative">
             <span aria-hidden="true" className="absolute left-0 right-0 top-[2.15rem] hidden h-px bg-gradient-to-r from-[var(--cyan)]/60 via-[var(--line-strong)] to-transparent lg:block" />
@@ -154,7 +154,7 @@ export default function Home() {
         {/* ----------------------------------------------------- Capabilities */}
         <section id="capabilities" className="border-t border-[var(--line)] py-24 md:py-32">
           <div className="shell">
-            <SectionHeading kicker="Capabilities" title="Where operations, data, AI and executive strategy meet." />
+            <SectionHeading kicker="Capabilities" title="Where business strategy and technology meet." />
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {capabilities.map((c, i) => {
                 const Icon = icons[c.icon];
@@ -174,14 +174,43 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ------------------------------------------------------------ Stack */}
+        <section id="stack" className="border-t border-[var(--line)] bg-[var(--ink-900)] py-24 md:py-32">
+          <div className="shell">
+            <SectionHeading kicker="Tech stack" title="Hands-on where it counts.">
+              The platforms behind the strategy: enough depth to judge what a technology can really do for the business.
+            </SectionHeading>
+            <div className="grid gap-4 md:grid-cols-3">
+              {[
+                { label: "Worked hands-on with", items: stack.handsOn },
+                { label: "Architecture & methods", items: stack.methods },
+                { label: "Familiar with", items: stack.familiar },
+              ].map((g, i) => (
+                <Reveal key={g.label} delay={i * 0.05}>
+                  <div className="panel h-full p-6 md:p-7">
+                    <p className="mb-5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--cyan)]">{g.label}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {g.items.map((item) => (
+                        <span key={item} className="chip">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ------------------------------------------------------- Experience */}
         <section id="experience" className="paper py-24 md:py-32">
           <div className="shell grid gap-12 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
               <p className="kicker mb-5">Experience</p>
-              <h2 className="h-section text-balance mb-5 text-[var(--paper-ink)]">A decade from the control cabinet to global programmes.</h2>
+              <h2 className="h-section text-balance mb-5 text-[var(--paper-ink)]">From the control cabinet to business technology leadership.</h2>
               <p className="max-w-[44ch] text-base leading-8 text-[var(--paper-muted)]">
-                PLCs and MES in Italy, robotics at Amazon, and Industry 4.0 programme leadership at Magna International.
+                Motion control, MES, and Industry 4.0 in Italy, automation and global pilots at Amazon, and business and technology strategy at Magna International. Having built it by hand is what keeps the strategy honest.
               </p>
               <div className="mt-10">
                 <p className="mb-4 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--paper-muted)]">Education</p>
@@ -216,6 +245,15 @@ export default function Home() {
                     <h3 className="text-xl font-semibold tracking-tight text-[var(--paper-ink)]">{t.role}</h3>
                     <p className="mb-3 text-sm font-medium text-[var(--paper-accent)]">{t.company}</p>
                     <p className="text-pretty mb-4 max-w-[62ch] text-[0.95rem] leading-7 text-[var(--paper-muted)]">{t.impact}</p>
+                    {t.roles ? (
+                      <ul className="mb-4 space-y-2.5">
+                        {t.roles.map((r) => (
+                          <li key={r.company} className="max-w-[62ch] rounded-xl border border-[var(--paper-line)] bg-[var(--paper-card)] px-4 py-3 text-[0.9rem] leading-6 text-[var(--paper-muted)]">
+                            <span className="font-semibold text-[var(--paper-ink)]">{r.company}</span> - {r.text}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                     <div className="flex flex-wrap gap-2">
                       {t.tags.map((tag) => (
                         <span key={tag} className="rounded-full border border-[var(--paper-line)] bg-[var(--paper-card)] px-2.5 py-1 font-mono text-[0.68rem] text-[var(--paper-muted)]">
@@ -232,7 +270,9 @@ export default function Home() {
         {/* ------------------------------------------------------------- Work */}
         <section id="work" className="py-24 md:py-32">
           <div className="shell">
-            <SectionHeading kicker="Selected work" title="Selected programmes." />
+            <SectionHeading kicker="Selected work" title="Use cases chosen for business value.">
+              Each programme starts from a business problem and is judged on the value it brings, not the technology it uses.
+            </SectionHeading>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {work.map((w, i) => (
                 <Reveal key={w.title} delay={i * 0.06}>
@@ -273,6 +313,31 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------- Writing */}
+        <section id="writing" className="py-20 md:py-24">
+          <div className="shell">
+            <Reveal>
+              <a
+                href={profile.articles}
+                target="_blank"
+                rel="noreferrer"
+                className="panel panel-hover group flex flex-col gap-6 p-7 md:flex-row md:items-center md:justify-between md:p-9"
+              >
+                <div className="max-w-2xl">
+                  <p className="kicker mb-4">Writing</p>
+                  <h2 className="text-balance mb-3 text-2xl font-semibold tracking-tight text-[var(--heading)] md:text-3xl">
+                    Articles and perspectives on business and technology.
+                  </h2>
+                  <p className="text-sm leading-7 text-[var(--text-soft)]">I publish my articles on LinkedIn. Read them there and join the conversation.</p>
+                </div>
+                <span className="btn btn-ghost shrink-0 self-start md:self-auto">
+                  Read on LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
+                </span>
+              </a>
+            </Reveal>
           </div>
         </section>
 

@@ -1,20 +1,22 @@
 // All site copy lives here so it can be edited without touching layout code.
-// Every fact below comes from the previous version of vigneshnagarajan.com.
+// Every fact below comes from the previous version of vigneshnagarajan.com or was supplied by Vignesh.
 // Do not add claims here that Vignesh has not confirmed.
 
 export const profile = {
   name: "Vignesh Nagarajan",
   shortName: "Vignesh",
   initials: "VN",
-  title: "Smart Factory & Digital Manufacturing Leader",
-  focus: ["Industry 4.0", "Industrial AI", "OT/IT Integration"],
+  title: "Business Technology & Smart Factory Leader",
+  focus: ["Business-technology strategy", "EBIT value from use cases", "Industry 4.0", "OT/IT Integration"],
   currentRole: "Senior Manager, Smart Factory Solutions",
   currentCompany: "Magna International",
   location: "Chennai, India",
   availability: "Available globally",
-  headline: "Bridging the shop floor and the boardroom.",
+  headline: "Technology that earns its place in the P&L.",
   intro:
-    "I turn shop-floor pain points into funded, scalable Industry 4.0 and AI programmes - delivering $2.3M+ in tracked EBIT impact across 100+ manufacturing divisions in Europe, North America, and China.",
+    "I lead business and technology strategy in manufacturing: deciding which technologies are genuinely worth it for the business, shaping the right strategy around them, and turning them into use cases that deliver EBIT value across plants.",
+  // Articles are published on LinkedIn; the site links there rather than hosting them.
+  articles: "https://www.linkedin.com/in/nvignesh20/recent-activity/all/",
   // Email intentionally not shown on the site to avoid scraping; the contact form delivers to it via Web3Forms.
   linkedin: "https://www.linkedin.com/in/nvignesh20",
   booking: "https://cal.com/vignesh-nagarajan-pwlq2z",
@@ -28,11 +30,11 @@ export const metrics = [
 ];
 
 export const thesis = {
-  kicker: "The problem I solve",
-  title: "Digital transformation stalls at the gap between the shop floor and the boardroom.",
+  kicker: "The question I answer",
+  title: "Is this technology actually good for the business - and what is the right strategy if it is?",
   body: [
-    "The barrier is rarely the technology itself. It is translating plant-level pain points - across decentralised, multi-process manufacturing environments - into funded, scalable programmes that both operators and executives trust.",
-    "That translation is where I operate, adapting each solution to a facility's specific operational, data, and organisational realities rather than forcing a uniform approach.",
+    "Manufacturers are not short of technology. What is scarce is the judgement to tell which technologies will move the business, and the discipline to turn them into use cases that show up in EBIT rather than in pilot reports.",
+    "That is where I work: at the point where business and technology meet. I start from the business problem, test whether a technology genuinely solves it, and then own the strategy, the team, the vendors, and the budget to scale it across plants.",
   ],
 };
 
@@ -40,58 +42,75 @@ export const thesis = {
 export const approach = [
   {
     step: "01",
-    title: "Find the pain",
-    text: "Start on the shop floor. Turn plant-level pain points into prioritised, fundable Industry 4.0 and AI roadmaps.",
+    title: "Start from the business",
+    text: "Begin with the business problem and the plant-level pain point, not the technology. Prioritise what matters to the P&L.",
   },
   {
     step: "02",
-    title: "Standardise the data",
-    text: "Model factory data on MQTT, Unified Namespace, and ISA-95 so OT and IT speak the same language.",
+    title: "Judge the technology",
+    text: "Test whether a technology genuinely helps the business, and build the data foundation (MQTT, Unified Namespace, ISA-95) that lets it.",
   },
   {
     step: "03",
-    title: "Prove value",
-    text: "Ship condition-based monitoring, real-time SPC, and predictive maintenance use cases with tracked EBIT impact.",
+    title: "Deliver EBIT value",
+    text: "Turn the right technologies into use cases - production visibility, condition-based monitoring, SPC - accountable for value in EBIT.",
   },
   {
     step: "04",
-    title: "Scale globally",
-    text: "Package what works into a rollout playbook and take it across sites and divisions with executive sponsorship.",
+    title: "Scale with the right strategy",
+    text: "Lead the team, vendors, and budget to roll out what works across plants, with executive sponsorship.",
   },
 ];
 
 export const capabilities = [
   {
+    icon: "Compass",
+    title: "Business-Technology Strategy",
+    description: "Deciding which technologies are genuinely worth it for the business, and setting the right strategy around them.",
+  },
+  {
+    icon: "TrendingUp",
+    title: "EBIT Value from Use Cases",
+    description: "Owning the business value of the use cases I drive, from plant-level pain point to measurable EBIT contribution.",
+  },
+  {
+    icon: "Workflow",
+    title: "Executive Partnering",
+    description: "Working with Directors and VPs to prioritise, fund, and scale programmes across manufacturing divisions.",
+  },
+  {
+    icon: "Users",
+    title: "Team, Vendors & Budgets",
+    description: "Leading a Smart Factory Centre of Excellence, managing vendors and partners, and owning programme budgets.",
+  },
+  {
     icon: "Factory",
-    title: "Digital Manufacturing Strategy",
-    description: "Turning plant-level pain points into funded, prioritised Industry 4.0 and AI roadmaps.",
+    title: "Cross-Plant Rollouts",
+    description: "Taking proven use cases from model areas and pilots to rollouts across plants and divisions.",
   },
   {
     icon: "Network",
     title: "OT/IT Integration",
-    description: "Standardising factory data models on MQTT, Unified Namespace, and ISA-95 for consistent OT/IT data flow.",
-  },
-  {
-    icon: "Cpu",
-    title: "Applied Industrial AI",
-    description: "Condition-based monitoring, real-time SPC, and predictive maintenance use cases proven on the shop floor.",
-  },
-  {
-    icon: "Gauge",
-    title: "Data & Visibility Platforms",
-    description: "Grafana and Power BI observability giving plant teams real-time, self-serve production visibility.",
-  },
-  {
-    icon: "Users",
-    title: "Centre of Excellence Leadership",
-    description: "Built and scaled a delivery organisation from 3 to 17 across engineers, analysts, and partners.",
-  },
-  {
-    icon: "Workflow",
-    title: "Executive Programme Delivery",
-    description: "Engaging Directors and VPs to prioritise, fund, and scale programmes across 100+ divisions.",
+    description: "Grounded in hands-on controls, MES, and Industry 4.0 connectivity work - so strategy stays realistic on the shop floor.",
   },
 ];
+
+// Hands-on platforms Vignesh has worked on, and tools he is familiar with.
+export const stack = {
+  handsOn: [
+    "Ignition",
+    "Wonderware MES",
+    "Rockwell PLCs",
+    "Siemens PLCs",
+    "Codesys motion control",
+    "Profinet",
+    "EtherCAT",
+    "Sercos",
+    "Fieldbus bridges",
+  ],
+  familiar: ["AWS cloud", "Grafana", "Power BI"],
+  methods: ["ISA-95", "MQTT", "Unified Namespace", "MES", "SCADA", "Condition-based monitoring", "SPC"],
+};
 
 export const toolkit = [
   "ISA-95",
@@ -99,15 +118,15 @@ export const toolkit = [
   "Unified Namespace",
   "IIoT",
   "MES",
-  "SCADA",
-  "PLC",
+  "Ignition",
+  "Wonderware",
+  "Rockwell & Siemens PLCs",
   "Grafana",
   "Power BI",
   "Condition-based monitoring",
   "Real-time SPC",
-  "Predictive maintenance",
-  "Robotics",
-  "Automation",
+  "Cross-plant rollouts",
+  "EBIT value",
 ];
 
 export const timeline = [
@@ -116,8 +135,8 @@ export const timeline = [
     years: "2026 - Present",
     role: "Senior Manager, Smart Factory Solutions",
     impact:
-      "Leading Magna's Smart Factory Centre of Excellence - a 17-person team of engineers, analysts, and partners - and setting the direction for smart factory solutions across global divisions. Partnering with Directors and VPs to turn plant-level priorities into funded programmes: real-time production visibility, condition-based monitoring with SPC, high-frequency asset monitoring, and sustainability.",
-    tags: ["Leadership", "Smart Factory CoE", "Executive Partnering"],
+      "Leading Magna's Smart Factory Centre of Excellence - a 17-person team of engineers, analysts, and partners - and setting the business and technology direction for smart factory solutions across global divisions. Accountable for bringing EBIT value from the use cases we drive, and for the team, vendors, budgets, and cross-plant rollouts behind them. Partnering with Directors and VPs on real-time production visibility, condition-based monitoring with SPC, high-frequency asset monitoring, and sustainability.",
+    tags: ["Business-technology strategy", "EBIT value", "Team, vendors & budgets"],
     current: true,
   },
   {
@@ -141,24 +160,43 @@ export const timeline = [
     years: "2021 - 2023",
     role: "Systems Development Engineer II",
     impact:
-      "Took robotics and automation from prototype to production across 5 European fulfilment sites - 40% cost savings, 20% faster deployment.",
-    tags: ["Robotics", "Automation", "Systems"],
+      "Led global pilot projects and took robotics and automation from prototype to production across 5 European fulfilment sites - 40% cost savings, 20% faster deployment.",
+    tags: ["Global pilots", "Robotics", "Automation"],
   },
   {
     company: "Amazon",
     years: "2020 - 2021",
     role: "Automation Engineer / SME Control Systems",
     impact:
-      "Delivered automation upgrades generating €800K+ in infrastructure savings while restoring peak-season throughput.",
-    tags: ["Controls", "SCADA", "Automation"],
+      "Automation subject matter expert optimising site buildouts; delivered automation upgrades generating €800K+ in infrastructure savings while restoring peak-season throughput.",
+    tags: ["Automation SME", "Buildouts", "Controls"],
   },
   {
     company: "Early Career, Italy",
     years: "2016 - 2019",
     role: "MES, Automation & Controls Engineer",
     impact:
-      "Built ISA-95 Level 0-4 foundations across Cannon Automata, Whirlpool, P&C Automation, and Autoware - PLC commissioning, SCADA, and MES rollouts in automotive and appliance manufacturing.",
-    tags: ["MES", "SCADA", "PLC"],
+      "Built ISA-95 Level 0-4 foundations - PLC commissioning, SCADA, and MES rollouts in automotive and appliance manufacturing.",
+    tags: ["MES", "Industry 4.0", "PLC"],
+    // Listed in the order Vignesh gave them; no individual dates are shown on purpose.
+    roles: [
+      {
+        company: "Autoware",
+        text: "Developed MES on the Wonderware platform and built Industry 4.0 connectivity architectures for multiple clients.",
+      },
+      {
+        company: "P&C Automation",
+        text: "Owned plant commissioning and project delivery, and data connectivity for Industry 4.0 readiness.",
+      },
+      {
+        company: "Whirlpool",
+        text: "Developed Industry 4.0 use cases and deployed pilots in the model areas of production plants.",
+      },
+      {
+        company: "Cannon Automata",
+        text: "As a master's student, worked on motion control in Codesys with Sercos, Profinet, EtherCAT, fieldbus bridges, and Cannon's in-house IPCs.",
+      },
+    ],
   },
 ];
 
@@ -208,8 +246,8 @@ export const work = [
 export const now = [
   {
     label: "Active",
-    title: "Global production observability",
-    text: "Deploying real-time production observability across Magna's global manufacturing divisions.",
+    title: "Turning use cases into EBIT value",
+    text: "Scaling real-time production visibility across Magna's global manufacturing divisions, with the focus on value delivered rather than dashboards deployed.",
   },
   {
     label: "Building",
@@ -218,8 +256,8 @@ export const now = [
   },
   {
     label: "Open to",
-    title: "Conversations on global transformation",
-    text: "Always happy to talk with manufacturers and leadership teams taking Industry 4.0 from pilot to scale.",
+    title: "Conversations on business technology",
+    text: "Always happy to talk with leadership teams deciding where technology will really pay off for their business, and how to scale it.",
   },
 ];
 
