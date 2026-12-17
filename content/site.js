@@ -95,22 +95,27 @@ export const capabilities = [
   },
 ];
 
-// Hands-on platforms Vignesh has worked on, and tools he is familiar with.
-export const stack = {
-  handsOn: [
-    "Ignition",
-    "Wonderware MES",
-    "Rockwell PLCs",
-    "Siemens PLCs",
-    "Codesys motion control",
-    "Profinet",
-    "EtherCAT",
-    "Sercos",
-    "Fieldbus bridges",
-  ],
-  familiar: ["AWS cloud", "Grafana", "Power BI"],
-  methods: ["ISA-95", "MQTT", "Unified Namespace", "MES", "SCADA", "Condition-based monitoring", "SPC"],
-};
+// Technology areas Vignesh leads teams in. Deliberately one list, not split by depth of exposure.
+export const leadAreas = [
+  "Digital Twin",
+  "Smart Automation",
+  "Vision Systems",
+  "AGVs / AMRs",
+  "Finance & Procurement Digitization",
+  "Industry 4.0 & IIoT",
+  "MES",
+  "Real-time Production Visibility",
+  "Condition-based Monitoring & SPC",
+  "Sustainability & Utilities",
+  "OT/IT Integration (ISA-95, MQTT, UNS)",
+  "Ignition",
+  "Wonderware",
+  "Rockwell & Siemens PLCs",
+  "Motion Control & Industrial Protocols",
+  "AWS Cloud",
+  "Grafana",
+  "Power BI",
+];
 
 export const toolkit = [
   "ISA-95",
@@ -121,6 +126,11 @@ export const toolkit = [
   "Ignition",
   "Wonderware",
   "Rockwell & Siemens PLCs",
+  "Digital Twin",
+  "Smart Automation",
+  "Vision Systems",
+  "AGVs / AMRs",
+  "Finance & Procurement Digitization",
   "Grafana",
   "Power BI",
   "Condition-based monitoring",

@@ -1,11 +1,12 @@
-import { ArrowRight, ArrowUpRight, Compass, Cpu, Factory, Gauge, MapPin, Network, TrendingUp, Users, Workflow } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, Cpu, Factory, Gauge, Mail, MapPin, Network, TrendingUp, Users, Workflow } from "lucide-react";
 import Image from "next/image";
+import Linkedin from "../components/icons/linkedin";
 import FactoryStack from "../components/illustrations/factory-stack";
 import ContactSection from "../components/sections/contact-section";
 import MetricsGrid from "../components/sections/metrics-grid";
 import SiteHeader from "../components/site-header";
 import Reveal from "../components/ui/reveal";
-import { approach, capabilities, education, now, profile, stack, thesis, timeline, toolkit, work } from "../content/site";
+import { approach, capabilities, education, now, leadAreas, profile, thesis, timeline, toolkit, work } from "../content/site";
 
 const icons = { Compass, Cpu, Factory, Gauge, Network, TrendingUp, Users, Workflow };
 
@@ -177,29 +178,20 @@ export default function Home() {
         {/* ------------------------------------------------------------ Stack */}
         <section id="stack" className="border-t border-[var(--line)] bg-[var(--ink-900)] py-24 md:py-32">
           <div className="shell">
-            <SectionHeading kicker="Tech stack" title="Hands-on where it counts.">
-              The platforms behind the strategy: enough depth to judge what a technology can really do for the business.
+            <SectionHeading kicker="Technology I lead" title="Leading teams across the smart factory.">
+              The technology areas I lead teams in, from the shop floor to finance and procurement, always judged on what they bring to the business.
             </SectionHeading>
-            <div className="grid gap-4 md:grid-cols-3">
-              {[
-                { label: "Worked hands-on with", items: stack.handsOn },
-                { label: "Architecture & methods", items: stack.methods },
-                { label: "Familiar with", items: stack.familiar },
-              ].map((g, i) => (
-                <Reveal key={g.label} delay={i * 0.05}>
-                  <div className="panel h-full p-6 md:p-7">
-                    <p className="mb-5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--cyan)]">{g.label}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {g.items.map((item) => (
-                        <span key={item} className="chip">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal>
+              <div className="panel p-6 md:p-8">
+                <ul className="flex flex-wrap gap-2.5">
+                  {leadAreas.map((item) => (
+                    <li key={item} className="chip">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -345,15 +337,35 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-[var(--line)] py-10">
-        <div className="shell flex flex-col gap-4 text-sm text-[var(--text-dim)] md:flex-row md:items-center md:justify-between">
-          <p>
-            <span className="font-semibold text-[var(--heading)]">{profile.name}</span> · {profile.title}
-          </p>
-          <div className="flex items-center gap-5">
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="transition hover:text-[var(--heading)]">
-              LinkedIn
+        <div className="shell flex flex-col gap-5 text-sm text-[var(--text-dim)] md:flex-row md:items-center md:justify-between">
+          <div>
+            <p>
+              <span className="font-semibold text-[var(--heading)]">{profile.name}</span> · {profile.title}
+            </p>
+            <p className="mt-1.5">
+              &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line-strong)] transition hover:border-[var(--cyan)] hover:text-[var(--heading)]"
+            >
+              <Linkedin size={17} aria-hidden="true" />
             </a>
-            <span>{profile.location}</span>
+            <a
+              href="#connect"
+              aria-label="Send a message"
+              title="Send a message"
+              className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line-strong)] transition hover:border-[var(--cyan)] hover:text-[var(--heading)]"
+            >
+              <Mail size={17} aria-hidden="true" />
+            </a>
+            <span className="ml-2">{profile.location}</span>
           </div>
         </div>
       </footer>
