@@ -30,7 +30,7 @@ export default function Home() {
           <div aria-hidden="true" className="glow-orb -top-32 left-[-10%] h-[520px] w-[520px] bg-[rgba(79,125,255,0.18)]" />
           <div aria-hidden="true" className="glow-orb right-[-5%] top-24 h-[420px] w-[420px] bg-[rgba(56,214,245,0.12)]" />
 
-          <div className="shell relative grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-16">
+          <div className="shell relative grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:items-start lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-16">
             <Reveal>
               <div className="mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--line-strong)] bg-[var(--glass)] py-1.5 pl-3 pr-4 text-[0.8rem] text-[var(--text-soft)] backdrop-blur">
                 <span className="live-dot" aria-hidden="true" />
@@ -77,7 +77,7 @@ export default function Home() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="panel mx-auto max-w-[330px] p-4 shadow-[0_40px_120px_-40px_rgba(56,214,245,0.35)] md:p-5">
+              <div className="panel mx-auto max-w-[330px] p-4 lg:mt-24 shadow-[0_40px_120px_-40px_rgba(56,214,245,0.35)] md:p-5">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-strong)]">
                   <Image src="/portrait.jpg" alt={profile.name} fill sizes="(min-width: 1024px) 300px, 80vw" className="object-cover object-top" priority />
                   <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[rgba(5,8,15,0.92)] to-transparent" />
