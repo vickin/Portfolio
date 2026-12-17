@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Compass, Cpu, Factory, Gauge, Mail, MapPin, Network, TrendingUp, Users, Workflow } from "lucide-react";
+import { Activity, ArrowRight, ArrowUpRight, Bot, Boxes, Brain, ChartColumn, Cloud, Cog, Compass, Database, Leaf, Receipt, Rocket, Scale, ScanEye, Target, Truck, Cpu, Factory, Gauge, Mail, MapPin, Network, TrendingUp, Users, Workflow } from "lucide-react";
 import Image from "next/image";
 import Linkedin from "../components/icons/linkedin";
 import FactoryStack from "../components/illustrations/factory-stack";
@@ -8,7 +8,7 @@ import SiteHeader from "../components/site-header";
 import Reveal from "../components/ui/reveal";
 import { alsoContributed, approach, capabilities, education, now, leadAreas, profile, thesis, timeline, toolkit, work } from "../content/site";
 
-const icons = { Compass, Cpu, Factory, Gauge, Network, TrendingUp, Users, Workflow };
+const icons = { Activity, Bot, Boxes, Brain, ChartColumn, Cog, Compass, Cpu, Database, Leaf, Receipt, Rocket, Scale, ScanEye, Target, Truck, Factory, Gauge, Network, TrendingUp, Users, Workflow };
 
 function SectionHeading({ kicker, title, children, className = "" }) {
   return (
@@ -181,17 +181,26 @@ export default function Home() {
             <SectionHeading kicker="Technology I lead" title="Leading teams across the smart factory.">
               The areas I lead teams in, from AI and data to automation and finance, always judged on the value they bring to the business.
             </SectionHeading>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {leadAreas.map((area, i) => {
+                const Icon = icons[area.icon];
+                return (
+                  <Reveal as="li" key={area.title} delay={(i % 4) * 0.04}>
+                    <div className="panel panel-hover group flex h-full items-center gap-4 p-5">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--line-strong)] bg-[var(--cyan-soft)] text-[var(--cyan)] transition group-hover:shadow-[0_0_30px_-4px_var(--cyan)]">
+                        <Icon size={22} aria-hidden="true" />
+                      </span>
+                      <span className="text-[1.02rem] font-semibold leading-snug tracking-tight text-[var(--heading)]">{area.title}</span>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </ul>
             <Reveal>
-              <div className="panel p-6 md:p-8">
-                <ul className="flex flex-wrap gap-2.5">
-                  {leadAreas.map((item) => (
-                    <li key={item} className="chip">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 border-t border-[var(--line)] pt-5 text-sm leading-7 text-[var(--text-soft)]">{alsoContributed}</p>
-              </div>
+              <p className="mt-8 flex items-start gap-3 text-base leading-7 text-[var(--text-soft)]">
+                <Cloud size={20} aria-hidden="true" className="mt-1 shrink-0 text-[var(--cyan)]" />
+                <span>{alsoContributed}</span>
+              </p>
             </Reveal>
           </div>
         </section>

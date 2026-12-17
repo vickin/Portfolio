@@ -97,22 +97,22 @@ export const capabilities = [
 
 // Technology areas Vignesh leads teams in. Deliberately one list, not split by depth of exposure.
 export const leadAreas = [
-  "AI/ML & Generative AI",
-  "Advanced Analytics",
-  "Data Platforms & Governance",
-  "IT/OT Convergence",
-  "Digital Twin",
-  "Smart Automation",
-  "Vision Systems",
-  "AGVs / AMRs",
-  "Cobots",
-  "MES & Production Visibility",
-  "Condition-based Monitoring & SPC",
-  "Sustainability & Utilities",
-  "Finance & Procurement Digitization",
-  "Value Case & ROI Governance",
-  "Cost & Value Analysis",
-  "Pilot-to-Scale Rollouts",
+  { icon: "Brain", title: "AI/ML & Generative AI" },
+  { icon: "ChartColumn", title: "Advanced Analytics" },
+  { icon: "Database", title: "Data Platforms & Governance" },
+  { icon: "Network", title: "IT/OT Convergence" },
+  { icon: "Boxes", title: "Digital Twin" },
+  { icon: "Cog", title: "Smart Automation" },
+  { icon: "ScanEye", title: "Vision Systems" },
+  { icon: "Truck", title: "AGVs / AMRs" },
+  { icon: "Bot", title: "Cobots" },
+  { icon: "Factory", title: "MES & Production Visibility" },
+  { icon: "Activity", title: "Condition-based Monitoring & SPC" },
+  { icon: "Leaf", title: "Sustainability & Utilities" },
+  { icon: "Receipt", title: "Finance & Procurement Digitization" },
+  { icon: "Target", title: "Value Case & ROI Governance" },
+  { icon: "Scale", title: "Cost & Value Analysis" },
+  { icon: "Rocket", title: "Pilot-to-Scale Rollouts" },
 ];
 
 // Vignesh was part of this work rather than leading it, so it is worded separately.
