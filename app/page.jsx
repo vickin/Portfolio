@@ -25,7 +25,7 @@ export default function Home() {
       <SiteHeader />
       <main id="top" className="overflow-x-clip">
         {/* ---------------------------------------------------------------- Hero */}
-        <section className="relative pb-20 pt-32 md:pb-28 md:pt-40">
+        <section className="relative pb-10 pt-32 md:pb-14 md:pt-40">
           <div aria-hidden="true" className="blueprint absolute inset-0" />
           <div aria-hidden="true" className="glow-orb -top-32 left-[-10%] h-[520px] w-[520px] bg-[rgba(79,125,255,0.18)]" />
           <div aria-hidden="true" className="glow-orb right-[-5%] top-24 h-[420px] w-[420px] bg-[rgba(56,214,245,0.12)]" />
@@ -100,7 +100,7 @@ export default function Home() {
         </section>
 
         {/* ----------------------------------------------------------- Impact */}
-        <section id="impact" className="py-24 md:py-32">
+        <section id="impact" className="pb-24 pt-14 md:pb-32 md:pt-20">
           <div className="shell">
             <SectionHeading kicker="Impact" title="Executive scale, measured in outcomes." />
             <MetricsGrid />
