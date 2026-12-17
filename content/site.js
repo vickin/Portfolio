@@ -140,7 +140,7 @@ export const timeline = [
     years: "2026 - Present",
     role: "Senior Manager, Smart Factory Solutions",
     impact:
-      "Leading Magna's Smart Factory Centre of Excellence - a 17-person team of engineers, analysts, and partners - and setting the business and technology direction for smart factory solutions across global divisions. Accountable for bringing EBIT value from the use cases we drive, and for the team, vendors, budgets, and cross-plant rollouts behind them. Partnering with Directors and VPs on real-time production visibility, condition-based monitoring with SPC, high-frequency asset monitoring, and sustainability.",
+      "Leading Magna's Smart Factory Centre of Excellence - a 17-person team of engineers, analysts, and partners - and setting the business and technology direction for smart factory solutions across global divisions. Accountable for bringing EBIT value from the use cases we drive, and for the team, vendors, budgets, and cross-plant rollouts behind them - scaling pilots to more than 200 plants. Partnering with Directors and VPs on real-time production visibility, condition-based monitoring with SPC, high-frequency asset monitoring, and sustainability.",
     tags: ["Business-technology strategy", "EBIT value", "Team, vendors & budgets"],
     current: true,
   },
