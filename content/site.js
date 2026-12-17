@@ -11,7 +11,7 @@ export const profile = {
   currentRole: "Senior Manager, Smart Factory Solutions",
   currentCompany: "Magna International",
   location: "Chennai, India",
-  rightNow: "Scaling real-time production visibility across Magna's global manufacturing divisions.",
+  rightNow: "Turning smart factory investments into measurable EBIT value across Magna's global manufacturing divisions.",
   openTo: "Conversations on business technology strategy.",
   headline: "Technology that earns its place in the P&L.",
   intro:

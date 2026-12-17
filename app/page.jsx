@@ -64,13 +64,13 @@ export default function Home() {
                 </span>
               </div>
 
-              <div className="mt-8 grid max-w-[60ch] gap-3 border-t border-[var(--line)] pt-6 text-sm leading-6 text-[var(--text-soft)]">
+              <div className="mt-8 grid max-w-[60ch] gap-4 border-t border-[var(--line)] pt-6 text-base leading-7 text-[var(--text-soft)] md:text-[1.05rem]">
                 <p>
-                  <span className="mr-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--amber)]">Right now</span>
+                  <span className="mb-1 block font-mono text-[0.75rem] uppercase tracking-[0.16em] text-[var(--amber)]">Right now</span>
                   {profile.rightNow}
                 </p>
                 <p>
-                  <span className="mr-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--cyan)]">Open to</span>
+                  <span className="mb-1 block font-mono text-[0.75rem] uppercase tracking-[0.16em] text-[var(--cyan)]">Open to</span>
                   {profile.openTo}
                 </p>
               </div>
@@ -86,14 +86,6 @@ export default function Home() {
                     <p className="text-sm text-white/75">{profile.currentRole}</p>
                   </div>
                 </div>
-                <ol aria-label="How I take technology to value" className="mt-4 grid grid-cols-4 gap-1.5 text-center">
-                  {["Business problem", "Right technology", "Value case", "Scale"].map((step, i) => (
-                    <li key={step} className="rounded-xl border border-[var(--line)] bg-[var(--ink-850)] px-1.5 py-2.5">
-                      <span className="block font-mono text-[0.62rem] text-[var(--cyan)]">0{i + 1}</span>
-                      <span className="mt-1 block text-[0.72rem] font-medium leading-tight text-[var(--heading)]">{step}</span>
-                    </li>
-                  ))}
-                </ol>
               </div>
             </Reveal>
           </div>
