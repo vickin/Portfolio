@@ -26,7 +26,7 @@ export const metrics = [
   { prefix: "$", value: 2.3, decimals: 1, suffix: "M", label: "Tracked EBIT impact", note: "Within a $19.7M programme independently validated by McKinsey" },
   { value: 100, suffix: "+", label: "Manufacturing divisions", note: "Across Europe, North America, and China" },
   { value: 19, suffix: "", label: "Sites scaled in 9 months", note: "IoT scaled to 85% of European plants" },
-  { value: 10, suffix: "+", label: "Years in Industry 4.0", note: "From PLC commissioning to global programme leadership" },
+  { value: 10, suffix: "+", label: "Years in Industry 4.0", note: "From plant commissioning to global programme leadership" },
 ];
 
 export const thesis = {
@@ -48,17 +48,17 @@ export const approach = [
   {
     step: "02",
     title: "Judge the technology",
-    text: "Test whether a technology genuinely helps the business, and build the data foundation (MQTT, Unified Namespace, ISA-95) that lets it.",
+    text: "Test whether a technology - AI, analytics, automation - genuinely helps the business, and put the data foundation in place to support it.",
   },
   {
     step: "03",
     title: "Deliver EBIT value",
-    text: "Turn the right technologies into use cases - production visibility, condition-based monitoring, SPC - accountable for value in EBIT.",
+    text: "Turn the right technologies into use cases with a clear value case, governed for ROI and accountable for value in EBIT.",
   },
   {
     step: "04",
     title: "Scale with the right strategy",
-    text: "Lead the team, vendors, and budget to roll out what works across plants, with executive sponsorship.",
+    text: "Lead the team, vendors, and budget to take what works from pilot to hundreds of plants, with executive sponsorship.",
   },
 ];
 
@@ -70,8 +70,8 @@ export const capabilities = [
   },
   {
     icon: "TrendingUp",
-    title: "EBIT Value from Use Cases",
-    description: "Owning the business value of the use cases I drive, from plant-level pain point to measurable EBIT contribution.",
+    title: "Value Case & ROI Governance",
+    description: "Building the value case, running cost and value analysis, and governing ROI so the use cases I drive deliver EBIT value.",
   },
   {
     icon: "Workflow",
@@ -86,56 +86,51 @@ export const capabilities = [
   {
     icon: "Factory",
     title: "Cross-Plant Rollouts",
-    description: "Taking proven use cases from model areas and pilots to rollouts across plants and divisions.",
+    description: "Taking proven use cases from pilots to scale - including scaling a pilot to more than 200 plants.",
   },
   {
     icon: "Network",
-    title: "OT/IT Integration",
-    description: "Grounded in hands-on controls, MES, and Industry 4.0 connectivity work - so strategy stays realistic on the shop floor.",
+    title: "IT/OT Convergence & Data",
+    description: "Bringing IT and OT together on governed data platforms that feed advanced analytics and AI - grounded in years on the shop floor.",
   },
 ];
 
 // Technology areas Vignesh leads teams in. Deliberately one list, not split by depth of exposure.
 export const leadAreas = [
+  "AI/ML & Generative AI",
+  "Advanced Analytics",
+  "Data Platforms & Governance",
+  "IT/OT Convergence",
   "Digital Twin",
   "Smart Automation",
   "Vision Systems",
   "AGVs / AMRs",
-  "Finance & Procurement Digitization",
-  "Industry 4.0 & IIoT",
-  "MES",
-  "Real-time Production Visibility",
+  "Cobots",
+  "MES & Production Visibility",
   "Condition-based Monitoring & SPC",
   "Sustainability & Utilities",
-  "OT/IT Integration (ISA-95, MQTT, UNS)",
-  "Ignition",
-  "Wonderware",
-  "Rockwell & Siemens PLCs",
-  "Motion Control & Industrial Protocols",
-  "AWS Cloud",
-  "Grafana",
-  "Power BI",
+  "Finance & Procurement Digitization",
+  "Value Case & ROI Governance",
+  "Cost & Value Analysis",
+  "Pilot-to-Scale Rollouts",
 ];
 
+// Vignesh was part of this work rather than leading it, so it is worded separately.
+export const alsoContributed = "Part of shaping the edge-to-cloud architecture that carries plant data from the shop floor to enterprise platforms.";
+
 export const toolkit = [
-  "ISA-95",
-  "MQTT",
-  "Unified Namespace",
-  "IIoT",
-  "MES",
-  "Ignition",
-  "Wonderware",
-  "Rockwell & Siemens PLCs",
+  "AI/ML & Generative AI",
+  "Advanced Analytics",
+  "Data Platforms & Governance",
+  "IT/OT Convergence",
   "Digital Twin",
   "Smart Automation",
   "Vision Systems",
   "AGVs / AMRs",
+  "Cobots",
   "Finance & Procurement Digitization",
-  "Grafana",
-  "Power BI",
-  "Condition-based monitoring",
-  "Real-time SPC",
-  "Cross-plant rollouts",
+  "Value Case & ROI Governance",
+  "Pilot-to-Scale Rollouts",
   "EBIT value",
 ];
 
@@ -179,20 +174,20 @@ export const timeline = [
     role: "Automation Engineer / SME Control Systems",
     impact:
       "Automation subject matter expert optimising site buildouts; delivered automation upgrades generating €800K+ in infrastructure savings while restoring peak-season throughput.",
-    tags: ["Automation SME", "Buildouts", "Controls"],
+    tags: ["Automation SME", "Buildouts", "Global pilots"],
   },
   {
     company: "Early Career, Italy",
     years: "2016 - 2019",
     role: "MES, Automation & Controls Engineer",
     impact:
-      "Built ISA-95 Level 0-4 foundations - PLC commissioning, SCADA, and MES rollouts in automotive and appliance manufacturing.",
-    tags: ["MES", "Industry 4.0", "PLC"],
+      "Built the Industry 4.0 foundations - from plant commissioning to MES and data connectivity - in automotive and appliance manufacturing.",
+    tags: ["MES", "Industry 4.0", "Project delivery"],
     // Listed in the order Vignesh gave them; no individual dates are shown on purpose.
     roles: [
       {
         company: "Autoware",
-        text: "Developed MES on the Wonderware platform and built Industry 4.0 connectivity architectures for multiple clients.",
+        text: "Delivered MES solutions and designed Industry 4.0 connectivity architectures for multiple clients.",
       },
       {
         company: "P&C Automation",
@@ -204,7 +199,7 @@ export const timeline = [
       },
       {
         company: "Cannon Automata",
-        text: "As a master's student, worked on motion control in Codesys with Sercos, Profinet, EtherCAT, fieldbus bridges, and Cannon's in-house IPCs.",
+        text: "As a master's student, worked on motion control and industrial communication projects.",
       },
     ],
   },

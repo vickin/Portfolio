@@ -6,7 +6,7 @@ import ContactSection from "../components/sections/contact-section";
 import MetricsGrid from "../components/sections/metrics-grid";
 import SiteHeader from "../components/site-header";
 import Reveal from "../components/ui/reveal";
-import { approach, capabilities, education, now, leadAreas, profile, thesis, timeline, toolkit, work } from "../content/site";
+import { alsoContributed, approach, capabilities, education, now, leadAreas, profile, thesis, timeline, toolkit, work } from "../content/site";
 
 const icons = { Compass, Cpu, Factory, Gauge, Network, TrendingUp, Users, Workflow };
 
@@ -179,7 +179,7 @@ export default function Home() {
         <section id="stack" className="border-t border-[var(--line)] bg-[var(--ink-900)] py-24 md:py-32">
           <div className="shell">
             <SectionHeading kicker="Technology I lead" title="Leading teams across the smart factory.">
-              The technology areas I lead teams in, from the shop floor to finance and procurement, always judged on what they bring to the business.
+              The areas I lead teams in, from AI and data to automation and finance, always judged on the value they bring to the business.
             </SectionHeading>
             <Reveal>
               <div className="panel p-6 md:p-8">
@@ -190,6 +190,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-6 border-t border-[var(--line)] pt-5 text-sm leading-7 text-[var(--text-soft)]">{alsoContributed}</p>
               </div>
             </Reveal>
           </div>
@@ -202,7 +203,7 @@ export default function Home() {
               <p className="kicker mb-5">Experience</p>
               <h2 className="h-section text-balance mb-5 text-[var(--paper-ink)]">From the control cabinet to business technology leadership.</h2>
               <p className="max-w-[44ch] text-base leading-8 text-[var(--paper-muted)]">
-                Motion control, MES, and Industry 4.0 in Italy, automation and global pilots at Amazon, and business and technology strategy at Magna International. Having built it by hand is what keeps the strategy honest.
+                Industry 4.0 and MES delivery in Italy, automation and global pilots at Amazon, and business and technology strategy at Magna International. Having built it by hand is what keeps the strategy honest.
               </p>
               <div className="mt-10">
                 <p className="mb-4 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--paper-muted)]">Education</p>
