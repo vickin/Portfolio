@@ -181,23 +181,30 @@ export default function Home() {
             <SectionHeading kicker="Technology I lead" title="Leading teams across the smart factory.">
               The areas I lead teams in, from AI and data to automation and finance, always judged on the value they bring to the business.
             </SectionHeading>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {leadAreas.map((area, i) => {
-                const Icon = icons[area.icon];
-                return (
-                  <Reveal as="li" key={area.title} delay={(i % 4) * 0.04}>
-                    <div className="panel panel-hover group flex h-full items-center gap-4 p-5">
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--line-strong)] bg-[var(--cyan-soft)] text-[var(--cyan)] transition group-hover:shadow-[0_0_30px_-4px_var(--cyan)]">
-                        <Icon size={22} aria-hidden="true" />
-                      </span>
-                      <span className="text-[1.02rem] font-semibold leading-snug tracking-tight text-[var(--heading)]">{area.title}</span>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </ul>
             <Reveal>
-              <p className="mt-8 flex items-start gap-3 text-base leading-7 text-[var(--text-soft)]">
+              <div className="relative">
+              <span aria-hidden="true" className="glow-orb left-1/2 top-1/2 h-[320px] w-[620px] -translate-x-1/2 -translate-y-1/2 bg-[rgba(56,214,245,0.08)]" />
+              <ul className="relative mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-9 py-6 md:gap-x-14 md:gap-y-12">
+                {leadAreas.map((area, i) => {
+                  const Icon = icons[area.icon];
+                  // Vary size, timing and phase so the items breathe out of step, like a living cloud.
+                  const size = ["text-xl md:text-2xl", "text-lg md:text-xl", "text-2xl md:text-[1.75rem]"][i % 3];
+                  return (
+                    <li
+                      key={area.title}
+                      className="breathe relative flex items-center gap-2.5"
+                      style={{ "--breathe-duration": `${5 + (i % 4) * 0.9}s`, "--breathe-delay": `${-(i * 0.73) % 5}s` }}
+                    >
+                      <Icon size={i % 3 === 2 ? 26 : 22} aria-hidden="true" className="shrink-0 text-[var(--cyan)] drop-shadow-[0_0_12px_rgba(56,214,245,0.55)]" />
+                      <span className={`${size} font-semibold sm:whitespace-nowrap tracking-tight text-[var(--heading)]`}>{area.title}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              </div>
+            </Reveal>
+            <Reveal>
+              <p className="mx-auto mt-12 flex max-w-3xl items-start justify-center gap-3 text-center text-base leading-7 text-[var(--text-soft)]">
                 <Cloud size={20} aria-hidden="true" className="mt-1 shrink-0 text-[var(--cyan)]" />
                 <span>{alsoContributed}</span>
               </p>

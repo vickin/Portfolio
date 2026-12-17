@@ -326,6 +326,22 @@ header {
   }
 }
 
+/* "Technology I lead": items float and breathe (gentle zoom in / out) with no boxes. */
+.breathe {
+  animation: breathe var(--breathe-duration, 6s) ease-in-out var(--breathe-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.07);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
