@@ -5,14 +5,7 @@ import { track } from "@vercel/analytics";
 import { ArrowUpRight, Calendar, ThumbsUp } from "lucide-react";
 import { profile } from "../../content/site";
 import { useEffect, useState } from "react";
-
-function Linkedin({ size = 18, ...props }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
-    </svg>
-  );
-}
+import Linkedin from "../icons/linkedin";
 
 export default function ContactSection() {
   const [problem, setProblem] = useState("");
@@ -73,7 +66,7 @@ export default function ContactSection() {
     e.preventDefault();
     if (botcheck) return;
     if (!problem.trim() || !email.trim()) {
-      setStatus("Please describe the challenge and add your email.");
+      setStatus("Please add a short message and your email.");
       return;
     }
 
@@ -85,7 +78,7 @@ export default function ContactSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           access_key: "801f4608-1050-4d3a-9498-ac7b3b8a7b53",
-          subject: `New Problem Submission${topic ? ` (${topic})` : ""} \u2014 vigneshnagarajan.com`,
+          subject: `New conversation${topic ? ` (${topic})` : ""} \u2014 vigneshnagarajan.com`,
           from_name: name.trim() || email.trim(),
           name: name.trim(),
           email: email.trim(),
@@ -134,7 +127,7 @@ export default function ContactSection() {
     { href: profile.booking, icon: Calendar, title: "Book a coffee chat", text: "30 min on cal.com - no agenda needed", external: true, event: "Book a call click" },
   ];
 
-  const topics = ["Factory connectivity", "OT/IT integration", "Scaling IoT", "Industrial AI", "Something else"];
+  const topics = ["Technology strategy", "Value case & ROI", "Pilot to scale", "AI & data", "Something else"];
 
   const field =
     "w-full rounded-xl border border-[var(--line-strong)] bg-[var(--field-bg)] px-4 py-3 text-sm text-[var(--heading)] placeholder:text-[var(--text-dim)] outline-none transition focus:border-[var(--cyan)] focus:ring-2 focus:ring-[var(--cyan-soft)]";
@@ -149,12 +142,12 @@ export default function ContactSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
         >
-          <p className="kicker mb-5">Bring me your hard problems</p>
+          <p className="kicker mb-5">Let&apos;s talk</p>
           <h2 className="h-section text-balance mb-5 text-[var(--heading)]">
-            Struggling to scale <span className="text-gradient">Industry 4.0</span>?
+            Where will technology <span className="text-gradient">really pay off</span>?
           </h2>
           <p className="mb-8 max-w-[58ch] text-base leading-8 text-[var(--text-soft)]">
-            Factory connectivity, OT/IT integration, or taking IoT from pilot to every plant - tell me what you are up against.
+            Always open to a conversation with leaders working out which technologies are worth it for their business, and how to scale them. Share what is on your mind.
           </p>
           <form onSubmit={submitProblem} className="panel space-y-4 p-5 md:p-6">
             <fieldset>
@@ -189,11 +182,11 @@ export default function ContactSection() {
               onChange={(e) => setBotcheck(e.target.checked)}
             />
             <label className="block">
-              <span className="mb-2 block font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--text-dim)]">The challenge</span>
+              <span className="mb-2 block font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--text-dim)]">Your message</span>
               <textarea
                 value={problem}
                 onChange={(e) => setProblem(e.target.value)}
-                placeholder="e.g. We have 40 plants with no standardised data model..."
+                placeholder="e.g. We are weighing where AI fits in our operations..."
                 className={`${field} h-32 resize-none`}
               />
             </label>

@@ -20,9 +20,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Vignesh Nagarajan - Smart Factory & Digital Manufacturing Leader";
+const title = "Vignesh Nagarajan - Business Technology & Smart Factory Leader";
 const description =
-  "Digital transformation leader with 10+ years turning shop-floor pain points into funded Industry 4.0 and AI programmes - $2.3M+ tracked EBIT impact across 100+ manufacturing divisions in Europe, North America, and China. Currently at Magna International.";
+  "Business technology leader in manufacturing: deciding which technologies are worth it for the business, setting the strategy, and delivering EBIT value from use cases across plants. Senior Manager, Smart Factory Solutions at Magna International.";
 
 export const metadata = {
   title,
