@@ -5,7 +5,7 @@ import ContactSection from "../components/sections/contact-section";
 import MetricsGrid from "../components/sections/metrics-grid";
 import SiteHeader from "../components/site-header";
 import Reveal from "../components/ui/reveal";
-import { alsoContributed, approach, capabilities, education, leadAreas, profile, thesis, timeline, work } from "../content/site";
+import { alsoContributed, approach, capabilities, education, leadAreas, pillars, profile, thesis, timeline, work } from "../content/site";
 
 const icons = { Activity, Bot, Boxes, Brain, ChartColumn, Cog, Compass, Cpu, Database, Leaf, Receipt, Rocket, Scale, ScanEye, Target, Truck, Factory, Gauge, Network, TrendingUp, Users, Workflow };
 
@@ -167,9 +167,21 @@ export default function Home() {
         {/* ------------------------------------------------------------ Stack */}
         <section id="stack" className="border-t border-[var(--line)] bg-[var(--ink-900)] py-24 md:py-32">
           <div className="shell">
-            <SectionHeading kicker="Technology I lead" title="Leading teams across the smart factory.">
-              The areas I lead teams in, from AI and data to automation and finance, always judged on the value they bring to the business.
-            </SectionHeading>
+            <SectionHeading kicker="What I lead" title="Three things I want to be known for." />
+            <div className="mb-16 grid gap-8 md:grid-cols-3 md:gap-10">
+              {pillars.map((p, i) => (
+                <Reveal key={p.title} delay={i * 0.06}>
+                  <div className="border-t-2 border-[var(--cyan)] pt-5">
+                    <span className="mb-3 block font-mono text-sm text-[var(--cyan)]">0{i + 1}</span>
+                    <h3 className="text-balance mb-3 text-xl font-semibold leading-snug tracking-tight text-[var(--heading)] md:text-2xl">{p.title}</h3>
+                    <p className="text-sm leading-7 text-[var(--text-soft)]">{p.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal>
+              <p className="mb-2 text-center font-mono text-[0.72rem] uppercase tracking-[0.16em] text-[var(--text-dim)]">Across these areas</p>
+            </Reveal>
             <Reveal>
               <div className="relative">
               <span aria-hidden="true" className="glow-orb left-1/2 top-1/2 h-[320px] w-[620px] -translate-x-1/2 -translate-y-1/2 bg-[rgba(56,214,245,0.08)]" />
@@ -273,7 +285,7 @@ export default function Home() {
             </SectionHeading>
             <div className="grid gap-4 md:grid-cols-2">
               {work.map((w, i) => (
-                <Reveal key={w.title} delay={i * 0.06}>
+                <Reveal key={w.title} delay={i * 0.06} className={i === 0 ? "md:col-span-2" : ""}>
                   <article className="panel panel-hover group flex h-full flex-col overflow-hidden p-7 md:p-8">
                     <div aria-hidden="true" className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[rgba(56,214,245,0.08)] blur-2xl transition group-hover:bg-[rgba(56,214,245,0.16)]" />
                     <span className="mb-6 font-mono text-sm text-[var(--cyan)]">{w.index}</span>

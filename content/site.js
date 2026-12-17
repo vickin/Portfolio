@@ -24,7 +24,7 @@ export const profile = {
 };
 
 export const metrics = [
-  { prefix: "$", value: 2.3, decimals: 1, suffix: "M", label: "Tracked EBIT impact", note: "Within a $19.7M programme independently validated by McKinsey" },
+  { prefix: "$", value: 2.3, decimals: 1, suffix: "M", label: "Estimated EBIT impact", note: "From the use cases I led - CBM, SPC, and AI surcharge calculation - within a $19.7M programme validated by McKinsey" },
   { value: 100, suffix: "+", label: "Manufacturing divisions", note: "Across Europe, North America, and China" },
   { value: 19, suffix: "", label: "Sites scaled in 9 months", note: "IoT scaled to 85% of European plants" },
   { value: 10, suffix: "+", label: "Years in Industry 4.0", note: "From plant commissioning to global programme leadership" },
@@ -35,7 +35,7 @@ export const thesis = {
   title: "Is this technology actually good for the business - and what is the right strategy if it is?",
   body: [
     "Manufacturers are not short of technology. What is scarce is the judgement to tell which technologies will move the business, and the discipline to turn them into use cases that show up in EBIT rather than in pilot reports.",
-    "That is where I work: at the point where business and technology meet. I start from the business problem, test whether a technology genuinely solves it, and then own the strategy, the team, the vendors, and the budget to scale it across plants.",
+    "That is where I work: at the point where business and technology meet. I start from the business problem, test whether a technology genuinely solves it, and then build the business case and lead the team and vendors to scale it across plants.",
   ],
 };
 
@@ -59,7 +59,7 @@ export const approach = [
   {
     step: "04",
     title: "Scale with the right strategy",
-    text: "Lead the team, vendors, and budget to take what works from pilot to hundreds of plants, with executive sponsorship.",
+    text: "Build the business case, win approval, and lead the team and vendors to take what works from pilot to hundreds of plants.",
   },
 ];
 
@@ -76,13 +76,13 @@ export const capabilities = [
   },
   {
     icon: "Workflow",
-    title: "Executive Partnering",
-    description: "Working with Directors and VPs to prioritise, fund, and scale programmes across manufacturing divisions.",
+    title: "Team & Vendor Leadership",
+    description: "Leading a 16-person Smart Factory Centre of Excellence and the vendors and partners behind each rollout, working with Directors and VPs to prioritise programmes.",
   },
   {
     icon: "Users",
-    title: "Team, Vendors & Budgets",
-    description: "Leading a Smart Factory Centre of Excellence, managing vendors and partners, and owning programme budgets.",
+    title: "Business Cases that Get Funded",
+    description: "Building and presenting business cases from division problem statements - every one I have taken forward approved and scaled.",
   },
   {
     icon: "Factory",
@@ -97,6 +97,13 @@ export const capabilities = [
 ];
 
 // Technology areas Vignesh leads teams in. Deliberately one list, not split by depth of exposure.
+// The three things Vignesh wants to be known for.
+export const pillars = [
+  { title: "Scaling Industry 4.0 for global businesses", text: "From one division's problem statement to solutions that work across 200+ very different divisions." },
+  { title: "AI in manufacturing and operations", text: "Predictive maintenance, shop-floor visibility with a chatbot for direct queries, and cross-division knowledge - led from use case to scale." },
+  { title: "Technology development and integration", text: "Deciding what to build, integrating it with what plants already run, and making it pay back in EBIT." },
+];
+
 export const leadAreas = [
   { icon: "Brain", title: "AI/ML & Generative AI" },
   { icon: "ChartColumn", title: "Advanced Analytics" },
@@ -140,8 +147,8 @@ export const timeline = [
     years: "2026 - Present",
     role: "Senior Manager, Smart Factory Solutions",
     impact:
-      "Leading Magna's Smart Factory Centre of Excellence of engineers, analysts, and partners, and setting the business and technology direction for smart factory solutions across global divisions. Accountable for bringing EBIT value from the use cases we drive, and for the team, vendors, budgets, and cross-plant rollouts behind them - scaling pilots to more than 200 plants. Partnering with Directors and VPs on real-time production visibility, condition-based monitoring with SPC, high-frequency asset monitoring, and sustainability.",
-    tags: ["Business-technology strategy", "EBIT value", "Team, vendors & budgets"],
+      "Leading a 16-person Smart Factory Centre of Excellence and setting the business and technology direction for smart factory solutions across global divisions. Turning division problem statements into solutions designed to scale across 200+ very different divisions, then building and presenting the business cases - every one approved and scaled. Accountable for the EBIT value of the use cases we drive, and for the team, vendors, and cross-plant rollouts behind them. Leading AI initiatives in predictive maintenance, a shop-floor visibility chatbot, and a cross-division knowledge base.",
+    tags: ["Business cases", "AI in operations", "Scaling to 200+ divisions"],
     current: true,
   },
   {
@@ -149,7 +156,7 @@ export const timeline = [
     years: "2024 - 2026",
     role: "IoT & Smart Factory Solutions Manager",
     impact:
-      "Steering 3 AI/IoT use cases to $2.3M in tracked EBIT impact within a $19.7M programme independently validated by McKinsey; grew the India CoE from 3 to 17 people.",
+      "Led 3 AI/IoT use cases - condition-based monitoring, SPC, and AI-based surcharge calculation - to an estimated $2.3M EBIT impact, within a $19.7M programme independently validated by McKinsey; grew the India CoE from a team of 3.",
     tags: ["Industrial AI", "IIoT", "CoE Leadership"],
   },
   {
@@ -209,6 +216,14 @@ export const timeline = [
 export const work = [
   {
     index: "01",
+    title: "AI in Operations",
+    why: "Answers and foresight should reach the shop floor without waiting for an analyst.",
+    summary:
+      "AI/ML in condition-based monitoring for predictive maintenance, a chatbot that answers direct questions on real-time shop-floor visibility, and a knowledge base that brings in what other divisions learned on similar problems. I led these initiatives; data scientists and AI engineers built them.",
+    tags: ["Predictive maintenance", "Shop-floor chatbot", "Cross-division knowledge"],
+  },
+  {
+    index: "02",
     title: "Real-time Production Visibility",
     why: "Plant and executive decisions need live facts, not end-of-shift reports.",
     summary:
@@ -216,7 +231,7 @@ export const work = [
     tags: ["OEE", "Downtime", "Decision support"],
   },
   {
-    index: "02",
+    index: "03",
     title: "Condition-Based Monitoring & SPC",
     why: "Seeing machine condition and process stability together gives a fuller picture of the shop floor.",
     summary:
@@ -224,7 +239,7 @@ export const work = [
     tags: ["CBM", "SPC", "Combined insight"],
   },
   {
-    index: "03",
+    index: "04",
     title: "High-Frequency Asset Monitoring",
     why: "Critical CNC and rotating assets should be maintained on their actual condition, not on a calendar.",
     summary:
@@ -232,7 +247,7 @@ export const work = [
     tags: ["CNC & rotating assets", "Condition-based maintenance"],
   },
   {
-    index: "04",
+    index: "05",
     title: "Sustainability & Utilities Insight",
     why: "Utility consumption is both a cost line and a CO2 line - measuring it makes both manageable.",
     summary:
@@ -250,7 +265,7 @@ export const now = [
   {
     label: "Building",
     title: "Smart Factory Centre of Excellence",
-    text: "Leading a 17-person Centre of Excellence - engineers, analysts, and partners - grown from a team of 3.",
+    text: "Leading a 16-person Centre of Excellence - engineers, analysts, and partners - grown from a team of 3.",
   },
   {
     label: "Open to",
