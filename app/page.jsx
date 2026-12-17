@@ -1,12 +1,11 @@
 import { Activity, ArrowRight, ArrowUpRight, Bot, Boxes, Brain, ChartColumn, Cloud, Cog, Compass, Database, Leaf, Receipt, Rocket, Scale, ScanEye, Target, Truck, Cpu, Factory, Gauge, Mail, MapPin, Network, TrendingUp, Users, Workflow } from "lucide-react";
 import Image from "next/image";
 import Linkedin from "../components/icons/linkedin";
-import FactoryStack from "../components/illustrations/factory-stack";
 import ContactSection from "../components/sections/contact-section";
 import MetricsGrid from "../components/sections/metrics-grid";
 import SiteHeader from "../components/site-header";
 import Reveal from "../components/ui/reveal";
-import { alsoContributed, approach, capabilities, education, now, leadAreas, profile, thesis, timeline, toolkit, work } from "../content/site";
+import { alsoContributed, approach, capabilities, education, leadAreas, profile, thesis, timeline, work } from "../content/site";
 
 const icons = { Activity, Bot, Boxes, Brain, ChartColumn, Cog, Compass, Cpu, Database, Leaf, Receipt, Rocket, Scale, ScanEye, Target, Truck, Factory, Gauge, Network, TrendingUp, Users, Workflow };
 
@@ -21,8 +20,6 @@ function SectionHeading({ kicker, title, children, className = "" }) {
 }
 
 export default function Home() {
-  const marqueeItems = [...profile.focus, ...toolkit];
-
   return (
     <>
       <SiteHeader />
@@ -65,37 +62,40 @@ export default function Home() {
                 <span className="inline-flex items-center gap-2">
                   <MapPin size={15} aria-hidden="true" className="text-[var(--cyan)]" /> {profile.location}
                 </span>
-                <span>{profile.availability}</span>
+              </div>
+
+              <div className="mt-8 grid max-w-[60ch] gap-3 border-t border-[var(--line)] pt-6 text-sm leading-6 text-[var(--text-soft)]">
+                <p>
+                  <span className="mr-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--amber)]">Right now</span>
+                  {profile.rightNow}
+                </p>
+                <p>
+                  <span className="mr-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--cyan)]">Open to</span>
+                  {profile.openTo}
+                </p>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="panel p-5 shadow-[0_40px_120px_-40px_rgba(56,214,245,0.35)] md:p-6">
-                <div className="mb-6 flex items-center gap-4 border-b border-[var(--line)] pb-5">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[var(--line-strong)]">
-                    <Image src="/portrait.jpg" alt={profile.name} fill sizes="64px" className="object-cover object-top" priority />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-base font-semibold text-[var(--heading)]">{profile.name}</p>
-                    <p className="truncate text-sm text-[var(--text-soft)]">{profile.title}</p>
+              <div className="panel mx-auto max-w-[420px] p-4 shadow-[0_40px_120px_-40px_rgba(56,214,245,0.35)] md:p-5">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-strong)]">
+                  <Image src="/portrait.jpg" alt={profile.name} fill sizes="(min-width: 1024px) 400px, 90vw" className="object-cover object-top" priority />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[rgba(5,8,15,0.92)] to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <p className="text-lg font-semibold text-white">{profile.name}</p>
+                    <p className="text-sm text-white/75">{profile.currentRole}</p>
                   </div>
                 </div>
-                <FactoryStack />
+                <ol aria-label="How I take technology to value" className="mt-4 grid grid-cols-4 gap-1.5 text-center">
+                  {["Business problem", "Right technology", "Value case", "Scale"].map((step, i) => (
+                    <li key={step} className="rounded-xl border border-[var(--line)] bg-[var(--ink-850)] px-1.5 py-2.5">
+                      <span className="block font-mono text-[0.62rem] text-[var(--cyan)]">0{i + 1}</span>
+                      <span className="mt-1 block text-[0.72rem] font-medium leading-tight text-[var(--heading)]">{step}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </Reveal>
-          </div>
-        </section>
-
-        {/* ---------------------------------------------------------- Marquee */}
-        <section aria-label="Focus areas and toolkit" className="border-y border-[var(--line)] bg-[var(--ink-900)] py-5">
-          <div className="marquee overflow-hidden">
-            <div className="marquee-track">
-              {[...marqueeItems, ...marqueeItems].map((item, i) => (
-                <span key={`${item}-${i}`} className="chip" aria-hidden={i >= marqueeItems.length ? "true" : undefined}>
-                  {item}
-                </span>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -149,13 +149,10 @@ export default function Home() {
               ))}
             </ol>
             </div>
-          </div>
-        </section>
 
-        {/* ----------------------------------------------------- Capabilities */}
-        <section id="capabilities" className="border-t border-[var(--line)] py-24 md:py-32">
-          <div className="shell">
-            <SectionHeading kicker="Capabilities" title="Where business strategy and technology meet." />
+            <Reveal className="mb-8 mt-20 max-w-3xl md:mt-24">
+              <h3 className="text-balance text-2xl font-semibold tracking-tight text-[var(--heading)] md:text-3xl">Where business strategy and technology meet.</h3>
+            </Reveal>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {capabilities.map((c, i) => {
                 const Icon = icons[c.icon];
@@ -282,13 +279,14 @@ export default function Home() {
             <SectionHeading kicker="Selected work" title="Use cases chosen for business value.">
               Each programme starts from a business problem and is judged on the value it brings, not the technology it uses.
             </SectionHeading>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2">
               {work.map((w, i) => (
                 <Reveal key={w.title} delay={i * 0.06}>
                   <article className="panel panel-hover group flex h-full flex-col overflow-hidden p-7 md:p-8">
                     <div aria-hidden="true" className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[rgba(56,214,245,0.08)] blur-2xl transition group-hover:bg-[rgba(56,214,245,0.16)]" />
-                    <span className="mb-10 font-mono text-sm text-[var(--cyan)]">{w.index}</span>
+                    <span className="mb-6 font-mono text-sm text-[var(--cyan)]">{w.index}</span>
                     <h3 className="text-balance mb-3 text-2xl font-semibold leading-tight tracking-tight text-[var(--heading)]">{w.title}</h3>
+                    <p className="mb-4 text-[1.02rem] font-medium leading-7 text-[var(--heading)]">{w.why}</p>
                     <p className="mb-8 text-sm leading-7 text-[var(--text-soft)]">{w.summary}</p>
                     <div className="mt-auto flex flex-wrap gap-2">
                       {w.tags.map((tag) => (
@@ -297,27 +295,6 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* -------------------------------------------------------------- Now */}
-        <section id="now" className="border-t border-[var(--line)] bg-[var(--ink-900)] py-24 md:py-32">
-          <div className="shell">
-            <SectionHeading kicker="Right now" title="What I am focused on." />
-            <div className="grid gap-px overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--line)] md:grid-cols-3">
-              {now.map((n, i) => (
-                <Reveal key={n.title} delay={i * 0.05} className="bg-[var(--ink-900)]">
-                  <article className="h-full p-7 md:p-9">
-                    <p className="mb-4 inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--amber)]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--amber)]" aria-hidden="true" />
-                      {n.label}
-                    </p>
-                    <h3 className="mb-2 text-xl font-semibold tracking-tight text-[var(--heading)]">{n.title}</h3>
-                    <p className="text-sm leading-7 text-[var(--text-soft)]">{n.text}</p>
                   </article>
                 </Reveal>
               ))}

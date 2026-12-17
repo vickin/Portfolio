@@ -11,7 +11,8 @@ export const profile = {
   currentRole: "Senior Manager, Smart Factory Solutions",
   currentCompany: "Magna International",
   location: "Chennai, India",
-  availability: "Available globally",
+  rightNow: "Scaling real-time production visibility across Magna's global manufacturing divisions.",
+  openTo: "Open to conversations on business technology strategy.",
   headline: "Technology that earns its place in the P&L.",
   intro:
     "I lead business and technology strategy in manufacturing: deciding which technologies are genuinely worth it for the business, shaping the right strategy around them, and turning them into use cases that deliver EBIT value across plants.",
@@ -131,7 +132,6 @@ export const toolkit = [
   "Finance & Procurement Digitization",
   "Value Case & ROI Governance",
   "Pilot-to-Scale Rollouts",
-  "EBIT value",
 ];
 
 export const timeline = [
@@ -140,7 +140,7 @@ export const timeline = [
     years: "2026 - Present",
     role: "Senior Manager, Smart Factory Solutions",
     impact:
-      "Leading Magna's Smart Factory Centre of Excellence - a 17-person team of engineers, analysts, and partners - and setting the business and technology direction for smart factory solutions across global divisions. Accountable for bringing EBIT value from the use cases we drive, and for the team, vendors, budgets, and cross-plant rollouts behind them - scaling pilots to more than 200 plants. Partnering with Directors and VPs on real-time production visibility, condition-based monitoring with SPC, high-frequency asset monitoring, and sustainability.",
+      "Leading Magna's Smart Factory Centre of Excellence of engineers, analysts, and partners, and setting the business and technology direction for smart factory solutions across global divisions. Accountable for bringing EBIT value from the use cases we drive, and for the team, vendors, budgets, and cross-plant rollouts behind them - scaling pilots to more than 200 plants. Partnering with Directors and VPs on real-time production visibility, condition-based monitoring with SPC, high-frequency asset monitoring, and sustainability.",
     tags: ["Business-technology strategy", "EBIT value", "Team, vendors & budgets"],
     current: true,
   },
@@ -205,46 +205,39 @@ export const timeline = [
   },
 ];
 
+// Each card leads with why the business cared, using only what Vignesh has described.
 export const work = [
   {
     index: "01",
     title: "Real-time Production Visibility",
+    why: "Plant and executive decisions need live facts, not end-of-shift reports.",
     summary:
-      "Shop-floor observability showing Availability, Performance, Quality (APQ) and OEE in real time, together with live downtime states, connecting machine-level data to plant and executive decisions.",
-    tags: ["OEE", "APQ", "Downtime states"],
+      "Availability, Performance, Quality (APQ) and OEE in real time, together with live downtime states, connecting machine-level data to plant and executive decisions.",
+    tags: ["OEE", "Downtime", "Decision support"],
   },
   {
     index: "02",
     title: "Condition-Based Monitoring & SPC",
+    why: "Seeing machine condition and process stability together gives a fuller picture of the shop floor.",
     summary:
-      "Condition-based monitoring combined with statistical process control, used together with real-time production visibility for broader shop-floor insights.",
-    tags: ["CBM", "SPC", "Combined insights"],
+      "Condition-based monitoring combined with statistical process control, used alongside real-time production visibility for broader insight.",
+    tags: ["CBM", "SPC", "Combined insight"],
   },
   {
     index: "03",
     title: "High-Frequency Asset Monitoring",
+    why: "Critical CNC and rotating assets should be maintained on their actual condition, not on a calendar.",
     summary:
-      "Monitoring vibration and other critical parameters on the individual components of CNC and rotating machines, finding patterns in sensor behaviour to enable condition-based maintenance of these assets.",
-    tags: ["Vibration", "CNC & rotating assets", "CBM"],
+      "Monitoring vibration and other critical parameters on individual machine components, finding patterns in sensor behaviour to enable condition-based maintenance.",
+    tags: ["CNC & rotating assets", "Condition-based maintenance"],
   },
   {
     index: "04",
     title: "Sustainability & Utilities Insight",
+    why: "Utility consumption is both a cost line and a CO2 line - measuring it makes both manageable.",
     summary:
-      "Measuring utility consumption across a division and turning it into insights plant teams act on: cutting costs through savings and quantifying the CO2 emissions impact.",
-    tags: ["Utilities", "Cost savings", "CO2 impact"],
-  },
-  {
-    index: "05",
-    title: "Smart Factory Rollout Playbook",
-    summary: "The MQTT/Unified Namespace data-standardisation model that scaled IoT to 85% of European plants in 9 months.",
-    tags: ["MQTT", "Unified Namespace", "19 sites"],
-  },
-  {
-    index: "06",
-    title: "Industrial AI to EBIT Impact",
-    summary: "Condition-based monitoring, SPC, and invoice automation use cases behind $2.3M in McKinsey-validated EBIT impact.",
-    tags: ["Industrial AI", "SPC", "$2.3M EBIT"],
+      "Measuring utility consumption across a division and turning it into insights plant teams act on: savings on cost and a quantified CO2 impact.",
+    tags: ["Cost savings", "CO2 impact"],
   },
 ];
 

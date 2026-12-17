@@ -66,7 +66,7 @@ export default function ContactSection() {
     e.preventDefault();
     if (botcheck) return;
     if (!problem.trim() || !email.trim()) {
-      setStatus("Please describe the challenge and add your email.");
+      setStatus("Please add a short message and your email.");
       return;
     }
 
@@ -78,7 +78,7 @@ export default function ContactSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           access_key: "801f4608-1050-4d3a-9498-ac7b3b8a7b53",
-          subject: `New Problem Submission${topic ? ` (${topic})` : ""} \u2014 vigneshnagarajan.com`,
+          subject: `New conversation${topic ? ` (${topic})` : ""} \u2014 vigneshnagarajan.com`,
           from_name: name.trim() || email.trim(),
           name: name.trim(),
           email: email.trim(),
@@ -127,7 +127,7 @@ export default function ContactSection() {
     { href: profile.booking, icon: Calendar, title: "Book a coffee chat", text: "30 min on cal.com - no agenda needed", external: true, event: "Book a call click" },
   ];
 
-  const topics = ["Factory connectivity", "OT/IT integration", "Scaling IoT", "Industrial AI", "Something else"];
+  const topics = ["Technology strategy", "Value case & ROI", "Pilot to scale", "AI & data", "Something else"];
 
   const field =
     "w-full rounded-xl border border-[var(--line-strong)] bg-[var(--field-bg)] px-4 py-3 text-sm text-[var(--heading)] placeholder:text-[var(--text-dim)] outline-none transition focus:border-[var(--cyan)] focus:ring-2 focus:ring-[var(--cyan-soft)]";
@@ -142,12 +142,12 @@ export default function ContactSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
         >
-          <p className="kicker mb-5">Bring me your hard problems</p>
+          <p className="kicker mb-5">Let&apos;s talk</p>
           <h2 className="h-section text-balance mb-5 text-[var(--heading)]">
-            Struggling to scale <span className="text-gradient">Industry 4.0</span>?
+            Where will technology <span className="text-gradient">really pay off</span>?
           </h2>
           <p className="mb-8 max-w-[58ch] text-base leading-8 text-[var(--text-soft)]">
-            Factory connectivity, OT/IT integration, or taking IoT from pilot to every plant - tell me what you are up against.
+            Always open to a conversation with leaders working out which technologies are worth it for their business, and how to scale them. Share what is on your mind.
           </p>
           <form onSubmit={submitProblem} className="panel space-y-4 p-5 md:p-6">
             <fieldset>
@@ -182,11 +182,11 @@ export default function ContactSection() {
               onChange={(e) => setBotcheck(e.target.checked)}
             />
             <label className="block">
-              <span className="mb-2 block font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--text-dim)]">The challenge</span>
+              <span className="mb-2 block font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--text-dim)]">Your message</span>
               <textarea
                 value={problem}
                 onChange={(e) => setProblem(e.target.value)}
-                placeholder="e.g. We have 40 plants with no standardised data model..."
+                placeholder="e.g. We are weighing where AI fits in our operations..."
                 className={`${field} h-32 resize-none`}
               />
             </label>
