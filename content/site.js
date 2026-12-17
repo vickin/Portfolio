@@ -12,7 +12,7 @@ export const profile = {
   currentCompany: "Magna International",
   location: "Chennai, India",
   rightNow: "Scaling real-time production visibility across Magna's global manufacturing divisions.",
-  openTo: "Open to conversations on business technology strategy.",
+  openTo: "Conversations on business technology strategy.",
   headline: "Technology that earns its place in the P&L.",
   intro:
     "I lead business and technology strategy in manufacturing: deciding which technologies are genuinely worth it for the business, shaping the right strategy around them, and turning them into use cases that deliver EBIT value across plants.",
