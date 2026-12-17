@@ -22,11 +22,27 @@ const mono = JetBrains_Mono({
 
 const title = "Vignesh Nagarajan - Business Technology & Smart Factory Leader";
 const description =
-  "Business technology leader in manufacturing: deciding which technologies are worth it for the business, setting the strategy, and delivering EBIT value from use cases across plants. Senior Manager, Smart Factory Solutions at Magna International.";
+  "Smart manufacturing and Industry 4.0 leader: scaling Industry 4.0 across global businesses, leading AI in manufacturing and operations, and turning technology into EBIT value. Senior Manager, Smart Factory Solutions at Magna International.";
+
+// Search terms only - these describe the roles Vignesh is relevant to, not titles he holds.
+const keywords = [
+  "Smart Factory",
+  "Smart Manufacturing",
+  "Industry 4.0",
+  "Digital Transformation",
+  "Manufacturing Technology Leadership",
+  "Director Smart Factory",
+  "Director Smart Manufacturing",
+  "Head of Industry 4.0",
+  "Head of Digital Transformation",
+  "AI in Manufacturing",
+  "Business Technology Strategy",
+];
 
 export const metadata = {
   title,
   description,
+  keywords,
   metadataBase: new URL("https://vigneshnagarajan.com"),
   alternates: { canonical: "/" },
   openGraph: {
